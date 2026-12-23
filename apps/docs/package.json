@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:themes": "node scripts/check-themes.mjs",
     "tailwind-plugin": "tsx scripts/tailwind-plugin.ts --components registry --css src/styles/global.css --out registry/plugin/ui26.css"
   },
   "dependencies": {

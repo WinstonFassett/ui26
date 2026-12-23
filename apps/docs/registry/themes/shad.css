@@ -52,6 +52,18 @@
   --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.1), 0 2px 4px -2px rgb(var(--shadow-color) / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-color) / 0.1), 0 4px 6px -4px rgb(var(--shadow-color) / 0.1);
   --highlight-inset: inset 0 1px 0 rgb(255 255 255 / 0.1);
+
+  /* token contract fill (scripts/check-themes.mjs) */
+  --font-display: var(--font-sans);
+  --radius-pill: 9999px;
+  --sidebar: var(--card);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
 }
 
 [data-theme="shad-dark"] {
@@ -102,4 +114,16 @@
   --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.5), 0 2px 4px -2px rgb(var(--shadow-color) / 0.4);
   --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-color) / 0.55), 0 4px 6px -4px rgb(var(--shadow-color) / 0.45);
   --highlight-inset: inset 0 1px 0 rgb(255 255 255 / 0.04);
+
+  /* token contract fill (scripts/check-themes.mjs) */
+  --font-display: var(--font-sans);
+  --radius-pill: 9999px;
+  --sidebar: var(--card);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
 }

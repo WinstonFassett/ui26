@@ -17,9 +17,11 @@ This means: don't write a `*.astro` component with inline `<script>` blocks to m
 
 **Prefer OKLCH.** New palettes should use OKLCH for colors so lightness is perceptually uniform across light/dark pairs. Hex is fine for themes where exact hues matter (Editorial, Brutalist) — don't convert gratuitously.
 
-**Dark block is minimal.** Only override tokens that actually change in dark mode. Fonts, `--radius`, and shadow vocabulary typically cascade from the light block — don't duplicate. Re-declaring identical values is noise.
+**Dark block is a peer, not a child.** `[data-theme="x-dark"]` does not inherit from `[data-theme="x"]`. Anything it omits falls through to the default theme at `:root` (shad). Restate fonts, `--radius`, `--radius-pill` and the full shadow vocabulary in the dark block, even when the values match light. Duplication is safe; omission leaks another theme's shadows and radius.
 
-**Shadows must be explicitly set to `none`, not omitted.** Themes without shadows (Editorial, Brutalist) still need `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--highlight-inset` written out as `none`. Omission lets the previous theme's shadow stack leak through — subtle bug.
+**Shadows must be explicitly set, not omitted, and "no shadow" is `0 0 #0000`, never `none`.** `none` is invalid inside a comma-separated `box-shadow` list, and Tailwind composes the focus ring, the invalid ring and the shadow into one list, so `none` silently deletes every ring on inputs and buttons. Themes without shadows (Editorial, Brutalist) still need `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--highlight-inset` written out as `0 0 #0000` (and `inset 0 0 #0000`). Omission lets the previous theme's shadow stack leak through — subtle bug.
+
+**`--input` is the control outline, not a fill: keep it at 3:1 or more against the surface it sits on** (WCAG 1.4.11). Hairline `--border` can stay faint because it is decoration; a text field with no fill has nothing else to show where it is. Fills that used to borrow `--input` (switch track) use `--border`. `--text-mute` is still text, so keep it at 4.5:1 or more; below that it is not a tier, it is illegible.
 
 **Font stacks always end in a system fallback.** If a webfont 404s, the fallback has to carry the theme. Never stop at a single named font.
 
