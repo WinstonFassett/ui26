@@ -3,10 +3,9 @@ import { tv, type VariantProps } from "tailwind-variants";
 export const button = tv({
   base: [
     "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap select-none bg-transparent text-foreground",
-    "rounded-[var(--radius,0.5rem)] text-sm font-medium tracking-[-0.005em]",
-    "transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)]",
+    "rounded-[var(--radius)] text-sm font-medium tracking-[-0.005em]",
+    "transition-[background-color,border-color,color] duration-100 ease-[cubic-bezier(0.16,1,0.3,1)]",
     "outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "active:translate-y-px",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive aria-invalid:ring-offset-2 aria-invalid:ring-offset-background",
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
@@ -14,15 +13,15 @@ export const button = tv({
   variants: {
     variant: {
       default:
-        "bg-primary text-primary-foreground shadow-[var(--highlight-inset),var(--shadow-xs)] hover:bg-primary/90 hover:shadow-[var(--highlight-inset),var(--shadow-sm)]",
+        "bg-primary text-primary-foreground shadow-[var(--highlight-inset),var(--shadow-xs)] hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--foreground))]",
       secondary:
-        "bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:border-foreground/20 hover:shadow-[var(--highlight-inset),var(--shadow-xs)]",
+        "bg-secondary text-secondary-foreground border border-border hover:bg-[color-mix(in_oklab,var(--secondary)_92%,var(--foreground))] hover:border-foreground/20",
       outline:
-        "border border-border bg-transparent hover:bg-border/5 hover:border-foreground/30 hover:text-foreground",
+        "border border-border bg-transparent hover:bg-muted hover:border-foreground/30 hover:text-foreground",
       ghost:
-        "hover:bg-muted/50 hover:text-foreground",
+        "hover:bg-muted hover:text-foreground",
       destructive:
-        "bg-destructive text-destructive-foreground shadow-[var(--highlight-inset),var(--shadow-xs)] hover:bg-destructive/90 hover:shadow-[var(--highlight-inset),var(--shadow-sm)] focus-visible:ring-destructive",
+        "bg-destructive text-destructive-foreground shadow-[var(--highlight-inset),var(--shadow-xs)] hover:bg-[color-mix(in_oklab,var(--destructive)_88%,var(--foreground))] focus-visible:ring-destructive",
     },
     size: {
       default: "h-8 px-3",

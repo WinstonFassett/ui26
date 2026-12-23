@@ -1,7 +1,7 @@
 import { tv, type VariantProps } from "tailwind-variants";
 
 export const card = tv({
-  base: "bg-card text-card-foreground flex flex-col gap-3 rounded-lg border border-border py-4",
+  base: "bg-card text-card-foreground flex flex-col gap-3 rounded-[var(--radius)] border border-border py-4",
 });
 
 export const cardHeader = tv({

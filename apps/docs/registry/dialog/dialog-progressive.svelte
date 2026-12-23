@@ -129,7 +129,7 @@
   aria-labelledby={titleId}
   aria-describedby={description ? descId : undefined}
   data-state={isClosing ? "closed" : isOpen ? "open" : "closed"}
-  class={cn(dialogContent(), "not-open:hidden backdrop:bg-black/50 backdrop:supports-backdrop-filter:backdrop-blur-sm", className)}
+  class={cn(dialogContent(), "not-open:hidden backdrop:bg-black/50 backdrop:", className)}
   onkeydown={(e) => { if (e.key === "Escape") { e.preventDefault(); machine.send("close"); } }}
 >
   <div class="flex flex-col gap-2 pr-8">
@@ -153,7 +153,7 @@
 
   <button
     type="button"
-    class="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+    class="absolute right-4 top-4 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
     aria-label="Close"
     onclick={() => machine.send("close")}
   >

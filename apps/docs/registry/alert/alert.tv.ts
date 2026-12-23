@@ -2,7 +2,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 
 export const alert = tv({
   base: [
-    "relative w-full rounded-lg border border-border bg-card px-4 py-3 text-sm",
+    "relative w-full rounded-[var(--radius)] border border-border bg-card px-4 py-3 text-sm",
     "[&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
     "[&>svg~*]:pl-7",
   ],
