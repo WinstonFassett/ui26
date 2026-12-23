@@ -13,7 +13,7 @@ const TS_ROWS: Array<{ tag: string; sample: string; metric: string; spec: Sample
   { tag: "body",       sample: "Matchina handles state transitions, effects, and pattern matching, end-to-end typed.", metric: "14/400", spec: { kind: "text", size: "sm", className: "leading-relaxed" } },
   { tag: "caption",    sample: "Last edited 3 hours ago by kai.",                                                  metric: "12/400", spec: { kind: "text", size: "xs", muted: true } },
   { tag: "mono/sm",    sample: "v0.4.0 · 2kb gzipped · 0 dependencies",                                           metric: "12/400", spec: { kind: "text", size: "xs", mono: true } },
-  { tag: "eyebrow",    sample: "now · shipping · api reference",                                                   metric: "10/500", spec: { kind: "text", className: "text-2xs tracking-wider text-muted-foreground" } },
+  { tag: "eyebrow",    sample: "now · shipping · api reference",                                                   metric: "10/500", spec: { kind: "text", className: "text-xs text-muted-foreground mt-5 first:mt-0 sm:mt-0" } },
 ]
 
 const TS_GRID_CHILDREN: string[] = []
@@ -32,7 +32,7 @@ for (let i = 0; i < TS_ROWS.length; i++) {
     : { type: "Text", props: { content: row.sample, size: row.spec.size, muted: row.spec.muted, mono: row.spec.mono, className: row.spec.className }, children: [] }
   TS_ELEMENTS[metricId] = {
     type: "Text",
-    props: { content: row.metric, mono: true, className: "text-2xs text-muted-foreground" },
+    props: { content: row.metric, mono: true, className: "hidden sm:block text-xs text-muted-foreground" },
     children: [],
   }
 }
@@ -42,7 +42,7 @@ const spec: Spec = {
   elements: {
     grid: {
       type: "Grid",
-      props: { className: "grid-cols-[140px_1fr_80px] items-baseline gap-x-6 gap-y-4 pb-3 border-b border-border" },
+      props: { className: "grid-cols-1 gap-y-1 sm:grid-cols-[140px_1fr_80px] sm:items-baseline sm:gap-x-6 sm:gap-y-4 pb-3 border-b border-border" },
       children: TS_GRID_CHILDREN,
     },
     ...TS_ELEMENTS,

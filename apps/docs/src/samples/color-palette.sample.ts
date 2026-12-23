@@ -58,7 +58,7 @@ const spec: Spec = {
   elements: {
     grid: {
       type: "Grid",
-      props: { className: "grid-cols-6 gap-2.5" },
+      props: { className: "grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6" },
       children: swatchIds,
     },
     ...elements,

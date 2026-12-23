@@ -1,6 +1,6 @@
 import type { Sample } from "./types"
 
-const GRID_ROW_CLS = "grid grid-cols-[24px_80px_1fr_120px_80px_100px_80px] items-center gap-2.5 px-4"
+const GRID_ROW_CLS = "grid min-w-[680px] grid-cols-[24px_80px_1fr_120px_80px_100px_80px] items-center gap-2.5 px-4"
 
 const sample: Sample = {
   id: "ticket-table",
@@ -29,14 +29,14 @@ const sample: Sample = {
     elements: {
       container: {
         type: "Stack",
-        props: { direction: "col", gap: "0", className: "border border-border rounded bg-card overflow-hidden" },
+        props: { direction: "col", gap: "0", className: "border border-border rounded bg-card overflow-x-auto" },
         children: ["toolbar", "col-headers", "ticket-row"],
       },
 
       // ── Toolbar ────────────────────────────────────────────────────────────
       toolbar: {
         type: "Stack",
-        props: { direction: "row", gap: "3", align: "center", className: "px-4 py-3 border-b border-border" },
+        props: { direction: "row", gap: "3", align: "center", className: "min-w-[680px] px-4 py-3 border-b border-border" },
         children: ["toolbar-title", "toolbar-badge", "toolbar-spacer", "btn-filter", "btn-sort", "btn-group", "btn-new"],
       },
       "toolbar-title": { type: "Text",   props: { content: "All issues", className: "text-[13px] font-semibold" }, children: [] },
