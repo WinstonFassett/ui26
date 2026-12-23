@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "button-sizes",
   kind: "atom",
   title: "Button sizes",
-  description: "All button sizes in one row — sm, default, lg, icon.",
+  description: "All button sizes in one row, sm, default, lg, icon.",
   componentName: "ButtonSizes",
   relatedComponent: "button",
   group: "sizes",
@@ -19,7 +19,7 @@ const sample: Sample = {
       s1: { type: "Button", props: { label: "Button", size: "sm" }, children: [] },
       s2: { type: "Button", props: { label: "Button" }, children: [] },
       s3: { type: "Button", props: { label: "Button", size: "lg" }, children: [] },
-      s4: { type: "Button", props: { label: "⚡", size: "icon" }, children: [] },
+      s4: { type: "Button", props: { label: "✦", size: "icon" }, children: [] },
     },
   },
 }

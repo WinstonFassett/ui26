@@ -8,7 +8,7 @@ import { Button as ButtonReact } from "@registry/button/button.tsx";
 import ButtonSvelte from "@registry/button/button.svelte";
 import ButtonAstro from "@registry/button/button.astro";
 
-The same `Button` is rendered below three times — once per framework. All three import the same `button` config from `apps/docs/registry/Button/Button.tv.ts`, so the visual output is identical.
+The same `Button` is rendered below three times, once per framework. All three import the same `button` config from `apps/docs/registry/Button/Button.tv.ts`, so the visual output is identical.
 
 ## Variants
 
@@ -40,21 +40,21 @@ The same `Button` is rendered below three times — once per framework. All thre
   <ButtonReact size="sm" client:load>React · sm</ButtonReact>
   <ButtonReact size="default" client:load>React · default</ButtonReact>
   <ButtonReact size="lg" client:load>React · lg</ButtonReact>
-  <ButtonReact size="icon" client:load>⚡</ButtonReact>
+  <ButtonReact size="icon" client:load>✦</ButtonReact>
 
   <ButtonSvelte size="sm" client:load>Svelte · sm</ButtonSvelte>
   <ButtonSvelte size="default" client:load>Svelte · default</ButtonSvelte>
   <ButtonSvelte size="lg" client:load>Svelte · lg</ButtonSvelte>
-  <ButtonSvelte size="icon" client:load>⚡</ButtonSvelte>
+  <ButtonSvelte size="icon" client:load>✦</ButtonSvelte>
 
   <ButtonAstro size="sm">Astro · sm</ButtonAstro>
   <ButtonAstro size="default">Astro · default</ButtonAstro>
   <ButtonAstro size="lg">Astro · lg</ButtonAstro>
-  <ButtonAstro size="icon">⚡</ButtonAstro>
+  <ButtonAstro size="icon">✦</ButtonAstro>
 </div>
 
 ## Under the hood
 
-- **Shared config:** `apps/docs/registry/Button/Button.tv.ts` — a `tv()` call producing the class string. Colocated with its component.
-- **Wrappers:** `apps/docs/registry/Button/Button.{tsx,svelte,astro}` — thin passthroughs that call `button({variant, size})` with `cn()`.
+- **Shared config:** `apps/docs/registry/Button/Button.tv.ts`, a `tv()` call producing the class string. Colocated with its component.
+- **Wrappers:** `apps/docs/registry/Button/Button.{tsx,svelte,astro}`, thin passthroughs that call `button({variant, size})` with `cn()`.
 - **Tokens:** `bg-primary`, `bg-destructive`, etc. resolve to `oklch()` values in `apps/docs/registry/all-themes.css` via the `@theme inline` mapping in the docs app's `global.css`.

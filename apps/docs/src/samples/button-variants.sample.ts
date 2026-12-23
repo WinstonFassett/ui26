@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "button-variants",
   kind: "atom",
   title: "Button variants",
-  description: "All button variants in one row — default, secondary, outline, ghost, destructive.",
+  description: "All button variants in one row, default, secondary, outline, ghost, destructive.",
   componentName: "ButtonVariants",
   relatedComponent: "button",
   group: "variants",

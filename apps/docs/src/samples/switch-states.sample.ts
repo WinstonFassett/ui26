@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "switch-states",
   kind: "atom",
   title: "Switch states",
-  description: "All switch states in one row — default, checked, disabled, disabled+checked.",
+  description: "All switch states in one row, default, checked, disabled, disabled+checked.",
   componentName: "SwitchStates",
   relatedComponent: "switch",
   group: "states",

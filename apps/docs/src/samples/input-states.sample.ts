@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "input-states",
   kind: "atom",
   title: "Input states",
-  description: "All input states in one column — default, invalid, disabled, file.",
+  description: "All input states in one column, default, invalid, disabled, file.",
   componentName: "InputStates",
   relatedComponent: "input",
   group: "states",

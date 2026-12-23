@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "stats-card",
   kind: "block",
   title: "Stats card",
-  description: "Card with a stack of label · value rows — for dashboards and recap surfaces.",
+  description: "Card with a stack of label · value rows, for dashboards and recap surfaces.",
   componentName: "StatsCard",
   category: "Cards",
   order: 2,

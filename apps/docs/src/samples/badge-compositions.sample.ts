@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "badge-compositions",
   kind: "block",
   title: "Badge compositions",
-  description: "Status, priority, and tag badge rows — realistic combinations showing variant × semantic-color usage.",
+  description: "Status, priority, and tag badge rows, realistic combinations showing variant × semantic-color usage.",
   componentName: "BadgeCompositions",
   category: "Feedback",
   order: 2,
@@ -24,7 +24,7 @@ const sample: Sample = {
       },
       "lbl-status": {
         type: "Text",
-        props: { content: "Status", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Status", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "badges-status": {
@@ -33,16 +33,16 @@ const sample: Sample = {
         children: ["bs1", "bs2", "bs3", "bs4", "bs5", "bs6", "bs7"],
       },
       bs1: { type: "Badge", props: { text: "Active" }, children: [] },
-      bs2: { type: "Badge", props: { text: "● Shipping", variant: "outline", className: "text-success" }, children: [] },
-      bs3: { type: "Badge", props: { text: "● Review", variant: "outline", className: "text-warn" }, children: [] },
+      bs2: { type: "Badge", props: { text: "● Shipping", variant: "outline", className: "text-success rounded-[var(--radius-pill)]" }, children: [] },
+      bs3: { type: "Badge", props: { text: "● Review", variant: "outline", className: "text-warn rounded-[var(--radius-pill)]" }, children: [] },
       bs4: { type: "Badge", props: { text: "Blocked", variant: "destructive" }, children: [] },
-      bs5: { type: "Badge", props: { text: "● In progress", variant: "outline", className: "text-info" }, children: [] },
-      bs6: { type: "Badge", props: { text: "● Draft", variant: "outline", className: "text-purple" }, children: [] },
+      bs5: { type: "Badge", props: { text: "● In progress", variant: "outline", className: "text-info rounded-[var(--radius-pill)]" }, children: [] },
+      bs6: { type: "Badge", props: { text: "● Draft", variant: "outline", className: "text-purple rounded-[var(--radius-pill)]" }, children: [] },
       bs7: { type: "Badge", props: { text: "Archived", variant: "secondary" }, children: [] },
 
       "lbl-priority": {
         type: "Text",
-        props: { content: "Priority", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Priority", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "badges-priority": {
@@ -57,7 +57,7 @@ const sample: Sample = {
 
       "lbl-tags": {
         type: "Text",
-        props: { content: "Inline tags", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Inline tags", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "badges-tags": {

@@ -5,7 +5,7 @@ description: Wire @json-render/react to ui26 components for fully declarative, J
 
 import JsonRenderSection from "@/components/demos/JsonRenderSection.astro";
 
-`@json-render/react` turns a plain JSON **Spec** into a rendered React tree, using a component registry you provide. ui26 ships a ready-made registry that wires all primitive components — Button, Badge, Card, Field, Alert, and more — to this renderer.
+`@json-render/react` turns a plain JSON **Spec** into a rendered React tree, using a component registry you provide. ui26 ships a ready-made registry that wires all primitive components, Button, Badge, Card, Field, Alert, and more, to this renderer.
 
 ## How it works
 
@@ -107,7 +107,7 @@ export const fieldsSpec = {
     "fld-email": { type: "Field", props: {}, children: ["lbl-email", "in-email", "err-email"] },
     "lbl-email": { type: "FieldLabel", props: { text: "Email", htmlFor: "email" }, children: [] },
     "in-email": { type: "Input", props: { id: "email", type: "email", placeholder: "you@company.com", invalid: true }, children: [] },
-    "err-email": { type: "FieldError", props: { text: "Already in use — try signing in instead" }, children: [] },
+    "err-email": { type: "FieldError", props: { text: "Already in use, try signing in instead" }, children: [] },
 
     "fld-search": { type: "Field", props: {}, children: ["lbl-search", "in-search"] },
     "lbl-search": { type: "FieldLabel", props: { text: "Search", htmlFor: "search" }, children: [] },

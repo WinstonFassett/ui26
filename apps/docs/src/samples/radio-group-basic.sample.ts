@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "radio-group-basic",
   kind: "atom",
   title: "Basic",
-  description: "Three radio options — Free, Pro, Enterprise — in a vertical group.",
+  description: "Three radio options, Free, Pro, Enterprise, in a vertical group.",
   componentName: "RadioGroupBasic",
   relatedComponent: "radio-group",
   group: "basic",

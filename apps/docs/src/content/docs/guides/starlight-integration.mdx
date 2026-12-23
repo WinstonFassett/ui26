@@ -17,7 +17,7 @@ Then use the `ThemeProvider` + `theme-picker` components to set `data-theme` on 
 
 ## Required: bridge `--sl-color-white` and `--sl-color-black`
 
-Starlight only reassigns these two primitives via `[data-theme='light']`. Because our compound theme values never literally equal `"light"` or `"dark"`, those vars stay stuck at their initial values — white and near-black — regardless of what theme is active. Headings, sidebar items, the mobile menu toggle, and the search modal all consume them.
+Starlight only reassigns these two primitives via `[data-theme='light']`. Because our compound theme values never literally equal `"light"` or `"dark"`, those vars stay stuck at their initial values, white and near-black, regardless of what theme is active. Headings, sidebar items, the mobile menu toggle, and the search modal all consume them.
 
 Fix: remap them in your `starlight-ui26.css` on `:root` (or `:where(:root)`) so they follow your theme tokens instead of Starlight's toggle:
 
@@ -35,7 +35,7 @@ Since this is a single bridge on `:root`, it works for all compound theme values
 
 ## Required: bridge other `--sl-color-*` vars
 
-Same problem applies to all Starlight color vars. Map the full set you care about — backgrounds, sidebar, nav, hairlines, gray scale — onto your semantic tokens:
+Same problem applies to all Starlight color vars. Map the full set you care about, backgrounds, sidebar, nav, hairlines, gray scale, onto your semantic tokens:
 
 ```css
 :where(:root) {
@@ -59,7 +59,7 @@ Same problem applies to all Starlight color vars. Map the full set you care abou
 }
 ```
 
-The full bridge used by the ui26 docs site lives in [`apps/docs/src/styles/starlight-ui26.css`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/styles/starlight-ui26.css) — copy and adapt it.
+The full bridge used by the ui26 docs site lives in [`apps/docs/src/styles/starlight-ui26.css`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/styles/starlight-ui26.css), copy and adapt it.
 
 ## If you have a logo: replace Starlight's light/dark swap
 
@@ -77,7 +77,7 @@ Or handle it in JS/React by reading `document.documentElement.dataset.theme`.
 
 ## Theme-specific fonts: repeat vars in dark blocks
 
-If your theme defines `--font-sans`, `--font-serif`, or `--font-mono` on the light block, **also define them on the dark block**. The dark block only overrides what you declare — it doesn't inherit from the light block. Without this, toggling to dark causes font vars to fall through to `:root` (where they may be undefined or system defaults), causing a visible font switch.
+If your theme defines `--font-sans`, `--font-serif`, or `--font-mono` on the light block, **also define them on the dark block**. The dark block only overrides what you declare, it doesn't inherit from the light block. Without this, toggling to dark causes font vars to fall through to `:root` (where they may be undefined or system defaults), causing a visible font switch.
 
 ```css
 [data-theme="my-theme"] {
@@ -94,9 +94,9 @@ If your theme defines `--font-sans`, `--font-serif`, or `--font-mono` on the lig
 
 ## Required: scoped Tailwind preflight for component demos
 
-`@astrojs/starlight-tailwind` strips Tailwind's global preflight because it conflicts with Starlight's prose typography. This means embedded component demos inside `.not-content` divs lose their baseline resets — anchor tags get underlines, buttons leak UA padding, SVGs misalign.
+`@astrojs/starlight-tailwind` strips Tailwind's global preflight because it conflicts with Starlight's prose typography. This means embedded component demos inside `.not-content` divs lose their baseline resets, anchor tags get underlines, buttons leak UA padding, SVGs misalign.
 
-Fix: add a scoped preflight reset targeting `.not-content` using CSS `@scope`. This gives demos a clean slate without touching Starlight's prose context. The full block is in [`starlight-ui26.css`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/styles/starlight-ui26.css) — copy it as-is.
+Fix: add a scoped preflight reset targeting `.not-content` using CSS `@scope`. This gives demos a clean slate without touching Starlight's prose context. The full block is in [`starlight-ui26.css`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/styles/starlight-ui26.css), copy it as-is.
 
 ## Expressive Code: code block backgrounds
 
@@ -138,11 +138,11 @@ export default {
 };
 ```
 
-`includeJsDoc: false` suppresses `@param`, `@returns`, `@example`, and similar annotations from hover popups — these are noise in doc examples. Type-only hovers are the right default for documentation.
+`includeJsDoc: false` suppresses `@param`, `@returns`, `@example`, and similar annotations from hover popups, these are noise in doc examples. Type-only hovers are the right default for documentation.
 
 ### Porting legacy CodeBlock components
 
-When porting to a new Starlight site, audit for custom `CodeBlock.astro` / `CodeTabs.astro` components that predate EC. These are typically hardcoded to a dark theme (e.g. `material-theme-ocean`) and bypass EC entirely — they won't respond to your theme system.
+When porting to a new Starlight site, audit for custom `CodeBlock.astro` / `CodeTabs.astro` components that predate EC. These are typically hardcoded to a dark theme (e.g. `material-theme-ocean`) and bypass EC entirely, they won't respond to your theme system.
 
 Replace them with Starlight's `<Code>` component. When doing so, preserve any `twoslash` flags: the old components often had a boolean `twoslash` prop; the EC `<Code>` equivalent is `meta="twoslash"`.
 

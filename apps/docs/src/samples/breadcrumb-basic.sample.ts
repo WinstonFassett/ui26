@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "breadcrumb-basic",
   kind: "atom",
   title: "Basic",
-  description: "Three-segment breadcrumb — Home / Components / current page.",
+  description: "Three-segment breadcrumb, Home / Components / current page.",
   componentName: "BreadcrumbBasic",
   relatedComponent: "breadcrumb",
   group: "basic",

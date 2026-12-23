@@ -1,22 +1,22 @@
 ---
 title: Tailwind Plugin
-description: Generate DaisyUI-style component classes (.btn, .card, …) from ui26's tailwind-variants configs — for plain HTML, no framework required.
+description: Generate DaisyUI-style component classes (.btn, .card, …) from ui26's tailwind-variants configs, for plain HTML, no framework required.
 ---
 
-Every ui26 component is styled by a shared `tailwind-variants` (TV) config. The **Tailwind plugin generator** walks those configs and emits flat, DaisyUI-style component classes — `btn`, `btn-secondary`, `card`, `alert-destructive` — so you can style raw HTML without importing a single React/Svelte/Astro component:
+Every ui26 component is styled by a shared `tailwind-variants` (TV) config. The **Tailwind plugin generator** walks those configs and emits flat, DaisyUI-style component classes, `btn`, `btn-secondary`, `card`, `alert-destructive`, so you can style raw HTML without importing a single React/Svelte/Astro component:
 
 ```html
 <button class="btn btn-default">Click me</button>
 ```
 
-This is the same idea as DaisyUI: semantic component classes you apply to ordinary markup. The difference is that **you generate them from your own components and your own theme tokens** — so the output always matches the components you've actually added and the theme you're running.
+This is the same idea as DaisyUI: semantic component classes you apply to ordinary markup. The difference is that **you generate them from your own components and your own theme tokens**, so the output always matches the components you've actually added and the theme you're running.
 
 ## How it works
 
 You don't install a prebuilt stylesheet. You install a **generator** and run it:
 
 1. `npx shadcn add …/r/tailwind-plugin.json` drops `scripts/tailwind-plugin.ts` into your repo.
-2. You run it. It reads your `components.json` — `aliases.ui` to find your components' `*.tv.ts` files, and `tailwind.css` for your theme tokens — and emits a `ui26.css` next to your stylesheet.
+2. You run it. It reads your `components.json`, `aliases.ui` to find your components' `*.tv.ts` files, and `tailwind.css` for your theme tokens, and emits a `ui26.css` next to your stylesheet.
 3. It only emits classes for the components you've actually added. Add more components later, re-run it, and the CSS updates.
 
 You own the generator and the output. Re-running it is the whole maintenance story.
@@ -51,7 +51,7 @@ Installing adds a `tailwind-plugin` script to your `package.json`. Run it:
 pnpm tailwind-plugin
 ```
 
-Zero config — it reads `components.json` to find your components and theme tokens, and writes `ui26.css` beside your stylesheet. Re-run it whenever you add or change components.
+Zero config, it reads `components.json` to find your components and theme tokens, and writes `ui26.css` beside your stylesheet. Re-run it whenever you add or change components.
 
 <details>
 <summary>Overriding the paths</summary>
@@ -78,7 +78,7 @@ The generated CSS never bakes in colors. Every value compiles to a CSS variable:
 }
 ```
 
-So the component classes resolve against whatever theme tokens are in scope — exactly like the framework components. Ship your theme tokens (the same `--primary`, `--background`, … contract from [Theming](/guides/theming/)) and switch themes live with `data-theme`:
+So the component classes resolve against whatever theme tokens are in scope, exactly like the framework components. Ship your theme tokens (the same `--primary`, `--background`, … contract from [Theming](/guides/theming/)) and switch themes live with `data-theme`:
 
 ```html
 <body data-theme="shad-dark">
@@ -86,7 +86,7 @@ So the component classes resolve against whatever theme tokens are in scope — 
 </body>
 ```
 
-Nothing to regenerate when the theme changes — only the tokens change, and the `var()` references pick them up.
+Nothing to regenerate when the theme changes, only the tokens change, and the `var()` references pick them up.
 
 ## Using it with a Tailwind build
 
@@ -100,7 +100,7 @@ The classes live in `@layer components`, so your own utilities (`flex`, `p-4`, `
 
 ## Using it with no build (CDN)
 
-For plain HTML with no build step — prototypes, no-build/CDN artifacts — link the generated CSS plus your theme tokens, and add the Tailwind v4 browser compiler so utility classes still work:
+For plain HTML with no build step, prototypes, no-build/CDN artifacts, link the generated CSS plus your theme tokens, and add the Tailwind v4 browser compiler so utility classes still work:
 
 ```html
 <head>
@@ -124,18 +124,18 @@ The generator follows a DaisyUI-style convention: a base class plus modifier cla
 |-----------|------|-----------|
 | Button | `btn` | `btn-default` `btn-secondary` `btn-outline` `btn-ghost` `btn-destructive` · `btn-sm` `btn-lg` `btn-icon` |
 | Badge | `badge` | `badge-default` `badge-secondary` `badge-outline` `badge-ghost` `badge-destructive` |
-| Input | `input` | — |
+| Input | `input` |, |
 | Card | `card` | `card-header` `card-title` `card-description` `card-content` `card-footer` |
 | Alert | `alert` | `alert-default` `alert-destructive` `alert-success` `alert-warning` · `alert-title` `alert-description` |
 | Toggle | `toggle` | `toggle-default` `toggle-outline` `toggle-ghost` · `toggle-sm` `toggle-lg` |
 | Avatar | `avatar` | `avatar-fallback` `avatar-image` · `avatar-sm` `avatar-lg` `avatar-xl` |
-| Skeleton | `skeleton` | — |
+| Skeleton | `skeleton` |, |
 
-Interactive components (Dialog, Tabs, Accordion, Dropdown, Popover, Tooltip) also emit classes, but those only style the markup — open/close state, focus management, and positioning still require JavaScript. For working interactive components, add the framework component instead.
+Interactive components (Dialog, Tabs, Accordion, Dropdown, Popover, Tooltip) also emit classes, but those only style the markup, open/close state, focus management, and positioning still require JavaScript. For working interactive components, add the framework component instead.
 
 ## Examples
 
-These are styled with plugin classes only — no component imports.
+These are styled with plugin classes only, no component imports.
 
 ### Buttons
 

@@ -112,6 +112,6 @@ Same `Card` composed from the same subcomponents across React, Svelte, and Astro
 
 ## Under the hood
 
-- **Shared config:** `apps/docs/registry/Card/Card.tv.ts` — one `tv()` call per subcomponent (card, cardHeader, cardTitle, cardDescription, cardContent, cardFooter). No variants today.
+- **Shared config:** `apps/docs/registry/Card/Card.tv.ts`, one `tv()` call per subcomponent (card, cardHeader, cardTitle, cardDescription, cardContent, cardFooter). No variants today.
 - **Wrappers:** thin `<div>`s in React (one file), Svelte (one file per subcomponent), Astro (one file per subcomponent).
-- **Composition:** subcomponents are siblings, not children of a compound parent — same shape as shadcn 2026.
+- **Composition:** subcomponents are siblings, not children of a compound parent, same shape as shadcn 2026.

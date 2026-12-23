@@ -8,8 +8,8 @@ export function FrameworkPicker({ className }: { className?: string }) {
   const [fw, setFw] = useFw();
 
   return (
-    <div className={cn("inline-flex items-center border border-border bg-card", className)}>
-      <span className="px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground border-r border-border">
+    <div className={cn("inline-flex items-center rounded-[var(--radius)] overflow-hidden border border-border bg-card", className)}>
+      <span className="px-3 py-1.5 text-xs font-medium text-muted-foreground border-r border-border">
         framework
       </span>
       {FRAMEWORKS.map((f) => (
@@ -18,7 +18,7 @@ export function FrameworkPicker({ className }: { className?: string }) {
           type="button"
           onClick={() => setFw(f)}
           className={cn(
-            "px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors",
+            "px-3 py-1.5 text-xs font-medium transition-colors",
             fw === f
               ? "bg-foreground text-background"
               : "text-muted-foreground hover:text-foreground"

@@ -25,8 +25,8 @@ export function CopyBtn({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider",
-        "border transition-colors",
+        "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium",
+        "border rounded-[var(--radius)] transition-colors",
         hit
           ? "bg-accent text-accent-foreground border-accent"
           : "bg-foreground text-background border-foreground hover:bg-foreground/90",

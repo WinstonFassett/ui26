@@ -174,7 +174,7 @@ export default function App() {
   return (
     <div className="p-6 space-y-5">
       <div className="grid grid-cols-[180px_1fr] gap-x-6 gap-y-5 items-center">
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Variants</div>
+        <div className="text-xs font-medium text-text-mute">Variants</div>
         <div className="flex gap-2 items-center flex-wrap">
           <Button>Create ticket</Button>
           <Button variant="secondary">Save changes</Button>
@@ -184,14 +184,14 @@ export default function App() {
           <Button disabled>Disabled</Button>
         </div>
 
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Sizes</div>
+        <div className="text-xs font-medium text-text-mute">Sizes</div>
         <div className="flex gap-2 items-center">
           <Button size="sm">Small</Button>
           <Button>Medium</Button>
           <Button size="lg">Large</Button>
         </div>
 
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Group</div>
+        <div className="text-xs font-medium text-text-mute">Group</div>
         <div className="inline-flex border border-border rounded overflow-hidden w-fit">
           <div className="px-3 py-1.5 text-[12px] text-muted-foreground border-r border-border">All</div>
           <div className="px-3 py-1.5 text-[12px] text-foreground font-medium bg-muted border-r border-border">Mine</div>
@@ -209,7 +209,7 @@ const BADGES_SHOWCASE = `import { Badge } from "@tvui/react";
 export default function App() {
   return (
     <div className="p-6 grid grid-cols-[180px_1fr] gap-x-6 gap-y-3.5 items-center">
-      <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Status</div>
+      <div className="text-xs font-medium text-text-mute">Status</div>
       <div className="flex gap-1.5 flex-wrap">
         <Badge>Active</Badge>
         <Badge variant="outline" className="text-success">● Shipping</Badge>
@@ -220,7 +220,7 @@ export default function App() {
         <Badge variant="secondary">Archived</Badge>
       </div>
 
-      <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Priority</div>
+      <div className="text-xs font-medium text-text-mute">Priority</div>
       <div className="flex gap-1.5">
         <Badge variant="destructive">P0 · Critical</Badge>
         <Badge variant="outline" className="text-warn">P1 · High</Badge>
@@ -228,7 +228,7 @@ export default function App() {
         <Badge variant="secondary">P3 · Low</Badge>
       </div>
 
-      <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">Inline tags</div>
+      <div className="text-xs font-medium text-text-mute">Inline tags</div>
       <div className="flex gap-1.5 flex-wrap">
         <Badge variant="secondary">#billing</Badge>
         <Badge variant="secondary">#fetcher</Badge>
@@ -290,7 +290,7 @@ export default function App() {
   return (
     <div className="p-6 grid grid-cols-3 gap-7">
       <div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute mb-2.5">Checkbox</div>
+        <div className="text-xs font-medium text-text-mute mb-2.5">Checkbox</div>
         <div className="flex flex-col gap-2.5">
           <label className="flex items-start gap-2.5 cursor-pointer">
             <Checkbox defaultChecked className="mt-0.5" />
@@ -314,7 +314,7 @@ export default function App() {
       </div>
 
       <div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute mb-2.5">Switch</div>
+        <div className="text-xs font-medium text-text-mute mb-2.5">Switch</div>
         <div className="flex flex-col gap-3">
           <label className="flex items-start gap-3 cursor-pointer">
             <Switch defaultChecked />
@@ -338,7 +338,7 @@ export default function App() {
       </div>
 
       <div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute mb-2.5">Separator</div>
+        <div className="text-xs font-medium text-text-mute mb-2.5">Separator</div>
         <div className="flex flex-col gap-3">
           <div className="text-[13px] text-foreground">Above</div>
           <Separator />
@@ -439,7 +439,7 @@ export default function App() {
           <Button size="sm" variant="ghost">⊞ Group by</Button>
           <Button size="sm">＋ New</Button>
         </div>
-        <div className="grid grid-cols-[24px_80px_1fr_120px_80px_120px_80px] items-center gap-2.5 px-4 py-2 font-mono text-[10px] tracking-[0.06em] uppercase text-text-mute border-b border-border">
+        <div className="grid grid-cols-[24px_80px_1fr_120px_80px_120px_80px] items-center gap-2.5 px-4 py-2 text-xs font-medium text-text-mute border-b border-border">
           <span />
           <span>ID</span>
           <span>Title</span>
@@ -500,7 +500,7 @@ export default function App() {
     <div className="p-6">
       <div className="border border-border rounded bg-card overflow-hidden max-w-[640px]">
         <div className="px-5 py-3.5 border-b border-border">
-          <div className="flex items-center gap-2 mb-2 font-mono text-[10px] tracking-[0.06em] uppercase text-text-mute">
+          <div className="flex items-center gap-2 mb-2 text-xs font-medium text-text-mute">
             <span>MCN-142</span>
             <span>·</span>
             <Badge variant="outline" className="text-info">● In progress</Badge>
@@ -523,7 +523,7 @@ export default function App() {
           </ol>
           <div className="flex items-center gap-2.5 my-3">
             <div className="flex-1 h-px bg-border" />
-            <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute">Activity</div>
+            <div className="text-xs font-medium text-text-mute">Activity</div>
             <div className="flex-1 h-px bg-border" />
           </div>
           <div className="flex flex-col gap-2.5">
@@ -567,7 +567,7 @@ export default function App() {
           <span className="ml-auto">2 edits · saved</span>
         </div>
         <div className="px-5 py-5 text-[14px] leading-[1.65]">
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute mb-1.5">Post-mortem · Oct 17</div>
+          <div className="text-xs font-medium text-text-mute mb-1.5">Post-mortem · Oct 17</div>
           <div className="font-serif font-medium text-[28px] tracking-[-0.015em] leading-[1.15] mb-2.5 text-foreground">
             Why our checkout machine forgot itself <em className="text-muted-foreground">for 4 milliseconds.</em>
           </div>
@@ -581,13 +581,13 @@ export default function App() {
             <li><strong className="text-foreground">14:31</strong> — KM lands patch behind feature flag</li>
           </ul>
           <div className="mt-4 px-3 py-2.5 border-l-2 border-accent bg-accent-soft text-[12.5px]">
-            <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-accent mb-1">Lesson</div>
+            <div className="text-xs font-medium text-accent mb-1">Lesson</div>
             Never bind a machine to a component's lifetime. Always lift, or wire persistence.
           </div>
           <div className="mt-3.5 border border-dashed border-accent rounded px-3 py-2.5 text-[12.5px]">
             <div className="flex items-center gap-1.5 mb-1.5">
               <span className="text-accent font-mono">✦</span>
-              <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-accent">Claude suggestion</span>
+              <span className="text-xs font-medium text-accent">Claude suggestion</span>
             </div>
             Add a code snippet showing the fix with <code className="font-mono bg-code border border-border px-1">{'useMachine(m, { persist: \\'checkout\\' })'}</code>.
             <div className="flex gap-1.5 mt-2">
@@ -623,7 +623,7 @@ export default function App() {
     <div className="p-6">
       <Card className="max-w-[480px]">
         <CardHeader>
-          <CardDescription className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute">Toasts</CardDescription>
+          <CardDescription className="text-xs font-medium text-text-mute">Toasts</CardDescription>
           <CardTitle>Notifications</CardTitle>
         </CardHeader>
         <CardContent>
@@ -670,7 +670,7 @@ export default function App() {
     <div className="p-6">
       <div className="border border-border rounded bg-card overflow-hidden max-w-[440px]">
         <div className="px-5 pt-5">
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute mb-1.5">Dialog</div>
+          <div className="text-xs font-medium text-text-mute mb-1.5">Dialog</div>
           <div className="text-[14px] font-semibold text-foreground">Delete state machine?</div>
         </div>
         <div className="px-5 py-4 text-[13px] text-muted-foreground leading-[1.55]">
@@ -738,7 +738,7 @@ export default function App() {
           ))}
         </div>
         <div className="p-5">
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute mb-2">Daily transitions · past 7 days</div>
+          <div className="text-xs font-medium text-text-mute mb-2">Daily transitions · past 7 days</div>
           <div className="flex items-end gap-1.5 h-20">
             {bars.map((v, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
@@ -757,7 +757,7 @@ export default function App() {
           <div className="grid grid-cols-3 gap-4">
             {stats.map((s, i) => (
               <div key={i}>
-                <div className="font-mono text-[10px] text-text-mute tracking-[0.06em] uppercase">{s.l}</div>
+                <div className="text-xs font-medium text-text-mute">{s.l}</div>
                 <div className="font-serif italic font-medium text-[28px] tracking-[-0.02em] text-foreground mt-1">{s.v}</div>
                 <div className={cn("font-mono text-[10px] mt-0.5", s.pos ? "text-success" : "text-destructive")}>{s.d}</div>
               </div>
@@ -792,13 +792,13 @@ export default function App() {
     <div className="p-6">
       <Card className="max-w-[480px]">
         <CardHeader>
-          <CardDescription className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute">Onboarding</CardDescription>
+          <CardDescription className="text-xs font-medium text-text-mute">Onboarding</CardDescription>
           <CardTitle>Connect your first machine</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col gap-3.5">
             <div>
-              <div className="flex justify-between font-mono text-[10px] text-text-mute tracking-[0.06em] uppercase mb-1.5">
+              <div className="flex justify-between text-xs font-medium text-text-mute mb-1.5">
                 <span>Step 2 of 4</span>
                 <span>50%</span>
               </div>
@@ -853,7 +853,7 @@ export default function App() {
     <div className="p-6">
       <div className="border border-border rounded bg-card overflow-hidden max-w-[280px]">
         <div className="px-5 pt-5">
-          <div className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute mb-1.5">Menu (right-click)</div>
+          <div className="text-xs font-medium text-text-mute mb-1.5">Menu (right-click)</div>
           <div className="text-[14px] font-semibold text-foreground mb-2.5">Ticket actions</div>
         </div>
         {items.map((m, i) =>
@@ -895,7 +895,7 @@ export default function App() {
     <div className="p-6">
       <Card className="max-w-[480px]">
         <CardHeader>
-          <CardDescription className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute">Tooltip</CardDescription>
+          <CardDescription className="text-xs font-medium text-text-mute">Tooltip</CardDescription>
           <CardTitle>Hover states</CardTitle>
         </CardHeader>
         <CardContent>
@@ -930,7 +930,7 @@ export default function App() {
     <div className="p-6">
       <Card className="max-w-[360px]">
         <CardHeader>
-          <CardDescription className="font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute">Empty state</CardDescription>
+          <CardDescription className="text-xs font-medium text-text-mute">Empty state</CardDescription>
           <CardTitle>No tickets match</CardTitle>
         </CardHeader>
         <CardContent>

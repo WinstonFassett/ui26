@@ -39,11 +39,11 @@ const sample: Sample = {
       },
       "chart-label": {
         type: "Text",
-        props: { content: "Daily transitions · past 7 days", mono: true, muted: true, className: "text-[10px] tracking-[0.08em] uppercase mb-2" },
+        props: { content: "Daily transitions · past 7 days", muted: true, className: "text-xs mb-2" },
         children: [],
       },
 
-      // ── Bar chart — 7 explicit columns ────────────────────────────────────
+      // ── Bar chart, 7 explicit columns ────────────────────────────────────
       chart: {
         type: "Stack",
         props: { direction: "row", align: "end", gap: "0", className: "gap-1.5 h-20" },
@@ -75,7 +75,7 @@ const sample: Sample = {
 
       divider: { type: "Separator", props: { className: "my-4" }, children: [] },
 
-      // ── Stats grid — 3 explicit stat columns ──────────────────────────────
+      // ── Stats grid, 3 explicit stat columns ──────────────────────────────
       "stats-grid": {
         type: "Grid",
         props: { cols: "3", gap: "4" },
@@ -85,15 +85,15 @@ const sample: Sample = {
       "stat-latency":     { type: "Stack", props: { direction: "col", gap: "0" }, children: ["sl-latency",     "sv-latency",     "sd-latency"]     },
       "stat-errors":      { type: "Stack", props: { direction: "col", gap: "0" }, children: ["sl-errors",      "sv-errors",      "sd-errors"]      },
 
-      "sl-transitions": { type: "Text", props: { content: "Transitions", mono: true, muted: true, className: "text-[10px] tracking-[0.06em] uppercase" }, children: [] },
+      "sl-transitions": { type: "Text", props: { content: "Transitions", muted: true, className: "text-xs " }, children: [] },
       "sv-transitions": { type: "Text", props: { content: "1,284",       className: "font-serif italic font-medium text-[28px] tracking-[-0.02em] mt-1" }, children: [] },
       "sd-transitions": { type: "Text", props: { content: "+12%",        className: "font-mono text-[10px] mt-0.5 text-success" }, children: [] },
 
-      "sl-latency": { type: "Text", props: { content: "Avg latency", mono: true, muted: true, className: "text-[10px] tracking-[0.06em] uppercase" }, children: [] },
+      "sl-latency": { type: "Text", props: { content: "Avg latency", muted: true, className: "text-xs " }, children: [] },
       "sv-latency": { type: "Text", props: { content: "142ms",        className: "font-serif italic font-medium text-[28px] tracking-[-0.02em] mt-1" }, children: [] },
       "sd-latency": { type: "Text", props: { content: "-6%",          className: "font-mono text-[10px] mt-0.5 text-success" }, children: [] },
 
-      "sl-errors": { type: "Text", props: { content: "Error rate", mono: true, muted: true, className: "text-[10px] tracking-[0.06em] uppercase" }, children: [] },
+      "sl-errors": { type: "Text", props: { content: "Error rate", muted: true, className: "text-xs " }, children: [] },
       "sv-errors": { type: "Text", props: { content: "0.3%",        className: "font-serif italic font-medium text-[28px] tracking-[-0.02em] mt-1" }, children: [] },
       "sd-errors": { type: "Text", props: { content: "+0.1%",       className: "font-mono text-[10px] mt-0.5 text-destructive" }, children: [] },
     },

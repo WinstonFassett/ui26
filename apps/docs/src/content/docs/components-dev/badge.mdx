@@ -8,7 +8,7 @@ import { Badge as BadgeReact } from "@registry/badge/badge.tsx";
 import BadgeSvelte from "@registry/badge/badge.svelte";
 import BadgeAstro from "@registry/badge/badge.astro";
 
-Same `Badge` rendered three times per row — React, Svelte, Astro — all sharing `Badge.tv.ts`.
+Same `Badge` rendered three times per row, React, Svelte, Astro, all sharing `Badge.tv.ts`.
 
 ## Variants
 
@@ -36,6 +36,6 @@ Same `Badge` rendered three times per row — React, Svelte, Astro — all shari
 
 ## Under the hood
 
-- **Shared config:** `apps/docs/registry/Badge/Badge.tv.ts` — colocated `tv()` call.
-- **Wrappers:** `apps/docs/registry/Badge/Badge.{tsx,svelte,astro}` — thin passthroughs rendering `<span>` with `cn(badge({variant}), className)`.
-- **Error state:** driven by `aria-invalid` rather than a `destructive` *ambient* variant — pass `aria-invalid` when surfacing a validation error.
+- **Shared config:** `apps/docs/registry/Badge/Badge.tv.ts`, colocated `tv()` call.
+- **Wrappers:** `apps/docs/registry/Badge/Badge.{tsx,svelte,astro}`, thin passthroughs rendering `<span>` with `cn(badge({variant}), className)`.
+- **Error state:** driven by `aria-invalid` rather than a `destructive` *ambient* variant, pass `aria-invalid` when surfacing a validation error.

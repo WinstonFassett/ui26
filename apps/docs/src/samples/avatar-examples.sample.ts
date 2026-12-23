@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "avatar-examples",
   kind: "atom",
   title: "Avatar sizes",
-  description: "All four avatar sizes with fallback initials — sm, default, lg, xl.",
+  description: "All four avatar sizes with fallback initials, sm, default, lg, xl.",
   componentName: "AvatarExamples",
   relatedComponent: "avatar",
   group: "sizes",

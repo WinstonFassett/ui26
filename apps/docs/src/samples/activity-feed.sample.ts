@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "activity-feed",
   kind: "block",
   title: "Activity feed",
-  description: "Card with a stack of timeline entries — actor, action, timestamp. For project changelogs and audit panes.",
+  description: "Card with a stack of timeline entries, actor, action, timestamp. For project changelogs and audit panes.",
   componentName: "ActivityFeed",
   category: "Productivity",
   order: 1,

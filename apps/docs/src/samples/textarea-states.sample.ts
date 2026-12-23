@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "textarea-states",
   kind: "atom",
   title: "Textarea states",
-  description: "All textarea states in one column — default, invalid, disabled.",
+  description: "All textarea states in one column, default, invalid, disabled.",
   componentName: "TextareaStates",
   relatedComponent: "textarea",
   group: "states",

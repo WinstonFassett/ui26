@@ -16,7 +16,7 @@ type Chat = {
 };
 
 const recentChats: Chat[] = [
-  { id: "c1", icon: "⚡", title: "Refactor auth middleware" },
+  { id: "c1", icon: "✦", title: "Refactor auth middleware" },
   { id: "c2", icon: "✦", title: "Write migration plan for v2" },
   { id: "c3", icon: "◈", title: "Debug flaky checkout test" },
   { id: "c4", icon: "⬡", title: "Design token audit" },
@@ -24,7 +24,7 @@ const recentChats: Chat[] = [
 
 const archivedChats: Chat[] = [
   { id: "a1", icon: "◈", title: "Old onboarding copy", archived: true },
-  { id: "a2", icon: "⚡", title: "Stripe webhook spike", archived: true },
+  { id: "a2", icon: "✦", title: "Stripe webhook spike", archived: true },
 ];
 
 type Message = {
@@ -65,7 +65,7 @@ const messages: Message[] = [
 
 type Mode = { id: string; label: string; icon: string; pro?: boolean };
 const modes: Mode[] = [
-  { id: "fast", label: "Fast", icon: "⚡" },
+  { id: "fast", label: "Fast", icon: "✦" },
   { id: "indepth", label: "In-depth", icon: "◎" },
   { id: "magic", label: "Magic AI", icon: "✦", pro: true },
   { id: "holistic", label: "Holistic", icon: "◈" },
@@ -85,7 +85,7 @@ const modes: Mode[] = [
           <span class="text-sm font-semibold">ui26 AI</span>
         </div>
         <Avatar size="sm">
-          <AvatarFallback class="text-[10px]">WF</AvatarFallback>
+          <AvatarFallback class="text-[11px]">WF</AvatarFallback>
         </Avatar>
       </div>
 
@@ -98,7 +98,7 @@ const modes: Mode[] = [
             placeholder="Search anything"
             class="w-full h-[34px] rounded-md border border-border bg-muted/50 pl-8 pr-8 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-ring"
           />
-          <kbd class="absolute right-2 text-[10px] font-mono bg-muted text-muted-foreground rounded border border-border px-1">/</kbd>
+          <kbd class="absolute right-2 text-[11px] font-mono bg-muted text-muted-foreground rounded border border-border px-1">/</kbd>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ const modes: Mode[] = [
       {/* Chat history */}
       <div class="flex-1 overflow-y-auto py-2">
         <div class="px-3 pt-2 pb-1">
-          <span class="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">Recent</span>
+          <span class="text-[11px] font-medium text-muted-foreground">Recent</span>
         </div>
         <div class="px-2 space-y-0.5">
           {recentChats.map((chat) => (
@@ -141,7 +141,7 @@ const modes: Mode[] = [
         </div>
 
         <div class="px-3 pt-4 pb-1">
-          <span class="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">Archived</span>
+          <span class="text-[11px] font-medium text-muted-foreground">Archived</span>
         </div>
         <div class="px-2 space-y-0.5">
           {archivedChats.map((chat) => (
@@ -183,18 +183,18 @@ const modes: Mode[] = [
                 {msg.sender === "user" ? (
                   <div class="rounded-2xl px-4 py-3 bg-muted">
                     <p class="text-sm leading-relaxed">{msg.content}</p>
-                    <p class="text-[10px] font-mono mt-1.5 text-muted-foreground">{msg.time}</p>
+                    <p class="text-[11px] font-mono mt-1.5 text-muted-foreground">{msg.time}</p>
                   </div>
                 ) : (
                   <div class="px-2 py-1">
                     <p class="text-sm leading-relaxed">{msg.content}</p>
-                    <p class="text-[10px] font-mono mt-1 text-muted-foreground">{msg.time}</p>
+                    <p class="text-[11px] font-mono mt-1 text-muted-foreground">{msg.time}</p>
                   </div>
                 )}
               </div>
               {msg.sender === "user" && (
                 <Avatar size="sm" class="shrink-0">
-                  <AvatarFallback class="text-[10px]">WF</AvatarFallback>
+                  <AvatarFallback class="text-[11px]">WF</AvatarFallback>
                 </Avatar>
               )}
             </div>

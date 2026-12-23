@@ -78,14 +78,14 @@ export function ListDemo() {
                     >
                       <div className="flex w-full flex-col gap-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                          <span className="font-mono text-[11px] text-muted-foreground">
                             {ticket.id}
                           </span>
-                          <span className={`text-[10px] ${priorityStyles[ticket.priority]}`}>
+                          <span className={`text-[11px] ${priorityStyles[ticket.priority]}`}>
                             {ticket.priority}
                           </span>
                           {ticket.tag && (
-                            <span className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                            <span className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                               {ticket.tag}
                             </span>
                           )}

@@ -20,7 +20,7 @@ export function FwTabs({
           type="button"
           onClick={() => setFw(f)}
           className={cn(
-            "px-3 py-2 font-mono text-[10px] uppercase tracking-wider",
+            "px-3 py-2 text-xs font-medium",
             "border-b-[1.5px] -mb-px transition-colors",
             fw === f
               ? "border-accent text-foreground"
@@ -32,7 +32,7 @@ export function FwTabs({
       ))}
       <span className="flex-1" />
       {fileLabel && (
-        <span className="self-center px-3 font-mono text-[10px] tracking-wider lowercase text-muted-foreground">
+        <span className="self-center px-3 font-mono text-[11px] lowercase text-muted-foreground">
           {fileLabel}
         </span>
       )}

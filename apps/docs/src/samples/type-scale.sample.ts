@@ -10,10 +10,10 @@ const TS_ROWS: Array<{ tag: string; sample: string; metric: string; spec: Sample
   { tag: "display/lg", sample: "State, without ceremony.",                                                         metric: "48/500", spec: { kind: "heading", level: "h1", className: "font-serif font-medium text-5xl tracking-tight" } },
   { tag: "h1",         sample: "Ticket: Payment retry loop",                                                      metric: "30/600", spec: { kind: "heading", level: "h1" } },
   { tag: "h2",         sample: "Transitions, guarded",                                                            metric: "24/600", spec: { kind: "heading", level: "h2" } },
-  { tag: "body",       sample: "Matchina handles state transitions, effects, and pattern matching — end-to-end typed.", metric: "14/400", spec: { kind: "text", size: "sm", className: "leading-relaxed" } },
+  { tag: "body",       sample: "Matchina handles state transitions, effects, and pattern matching, end-to-end typed.", metric: "14/400", spec: { kind: "text", size: "sm", className: "leading-relaxed" } },
   { tag: "caption",    sample: "Last edited 3 hours ago by kai.",                                                  metric: "12/400", spec: { kind: "text", size: "xs", muted: true } },
   { tag: "mono/sm",    sample: "v0.4.0 · 2kb gzipped · 0 dependencies",                                           metric: "12/400", spec: { kind: "text", size: "xs", mono: true } },
-  { tag: "eyebrow",    sample: "now · shipping · api reference",                                                   metric: "10/500", spec: { kind: "text", mono: true, className: "text-2xs uppercase tracking-wider text-muted-foreground" } },
+  { tag: "eyebrow",    sample: "now · shipping · api reference",                                                   metric: "10/500", spec: { kind: "text", className: "text-2xs tracking-wider text-muted-foreground" } },
 ]
 
 const TS_GRID_CHILDREN: string[] = []
@@ -24,7 +24,7 @@ for (let i = 0; i < TS_ROWS.length; i++) {
   TS_GRID_CHILDREN.push(tagId, sampleId, metricId)
   TS_ELEMENTS[tagId] = {
     type: "Text",
-    props: { content: row.tag, mono: true, className: "text-2xs uppercase tracking-wider text-muted-foreground" },
+    props: { content: row.tag, className: "text-2xs tracking-wider text-muted-foreground" },
     children: [],
   }
   TS_ELEMENTS[sampleId] = row.spec.kind === "heading"
@@ -53,7 +53,7 @@ const sample: Sample = {
   id: "type-scale",
   kind: "block",
   title: "Type scale",
-  description: "Eight-step type scale — display, headings, body, caption, mono, eyebrow. Tailwind named sizes throughout.",
+  description: "Eight-step type scale, display, headings, body, caption, mono, eyebrow. Tailwind named sizes throughout.",
   componentName: "TypeScale",
   category: "Design System",
   order: 1,

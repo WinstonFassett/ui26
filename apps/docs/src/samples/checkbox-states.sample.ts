@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "checkbox-states",
   kind: "atom",
   title: "Checkbox states",
-  description: "All checkbox states in one row — default, checked, disabled, disabled+checked.",
+  description: "All checkbox states in one row, default, checked, disabled, disabled+checked.",
   componentName: "CheckboxStates",
   relatedComponent: "checkbox",
   group: "states",

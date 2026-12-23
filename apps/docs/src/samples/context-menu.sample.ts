@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "context-menu",
   kind: "block",
   title: "Context menu",
-  description: "Ticket action context menu with keyboard shortcuts, grouped by separator — right-click pattern.",
+  description: "Ticket action context menu with keyboard shortcuts, grouped by separator, right-click pattern.",
   componentName: "ContextMenu",
   category: "Overlays",
   order: 1,
@@ -24,7 +24,7 @@ const sample: Sample = {
       },
       label: {
         type: "Text",
-        props: { content: "Menu (right-click)", mono: true, muted: true, className: "text-[10px] tracking-[0.08em] uppercase" },
+        props: { content: "Menu (right-click)", muted: true, className: "text-xs " },
         children: [],
       },
       title: { type: "Heading", props: { text: "Ticket actions", level: "h3" }, children: [] },

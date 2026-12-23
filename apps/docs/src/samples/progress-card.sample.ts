@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "progress-card",
   kind: "block",
   title: "Progress card",
-  description: "Upload queue with three progress rows — label/percentage header and a Progress bar per file.",
+  description: "Upload queue with three progress rows, label/percentage header and a Progress bar per file.",
   componentName: "ProgressCard",
   category: "Feedback",
   order: 4,
@@ -17,7 +17,7 @@ const sample: Sample = {
       header: { type: "CardHeader", props: {}, children: ["label", "title"] },
       label: {
         type: "CardDescription",
-        props: { text: "Progress", className: "font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute" },
+        props: { text: "Progress", className: "text-xs text-text-mute" },
         children: [],
       },
       title: { type: "CardTitle", props: { text: "Upload queue" }, children: [] },

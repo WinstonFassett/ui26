@@ -21,7 +21,7 @@ const sample: Sample = {
       // user turn 1
       m1: { type: "Stack", props: { direction: "row", gap: "3", align: "start", className: "justify-end" }, children: ["m1-body", "m1-av"] },
       "m1-body": { type: "Stack", props: { direction: "col", gap: "1", className: "max-w-[75%]" }, children: ["m1-bubble", "m1-time"] },
-      "m1-bubble": { type: "Stack", props: { direction: "col", gap: "0", className: "rounded-2xl px-4 py-3 bg-muted" }, children: ["m1-text"] },
+      "m1-bubble": { type: "Stack", props: { direction: "col", gap: "0", className: "rounded-[var(--radius)] px-4 py-3 bg-muted" }, children: ["m1-text"] },
       "m1-text": { type: "Text", props: { content: "Why is the checkout test flaky on Mondays only?", size: "sm" }, children: [] },
       "m1-time": { type: "Text", props: { content: "2:14 pm", size: "xs", mono: true, className: "text-right text-muted-foreground" }, children: [] },
       "m1-av": { type: "Avatar", props: { size: "sm", className: "shrink-0 mt-0.5" }, children: ["m1-fb"] },
@@ -40,7 +40,7 @@ const sample: Sample = {
       // user turn 2
       m3: { type: "Stack", props: { direction: "row", gap: "3", align: "start", className: "justify-end" }, children: ["m3-body", "m3-av"] },
       "m3-body": { type: "Stack", props: { direction: "col", gap: "1", className: "max-w-[75%]" }, children: ["m3-bubble", "m3-time"] },
-      "m3-bubble": { type: "Stack", props: { direction: "col", gap: "0", className: "rounded-2xl px-4 py-3 bg-muted" }, children: ["m3-text"] },
+      "m3-bubble": { type: "Stack", props: { direction: "col", gap: "0", className: "rounded-[var(--radius)] px-4 py-3 bg-muted" }, children: ["m3-text"] },
       "m3-text": { type: "Text", props: { content: "How do I move the cron to Sundays without breaking the pipeline?", size: "sm" }, children: [] },
       "m3-time": { type: "Text", props: { content: "2:15 pm", size: "xs", mono: true, className: "text-right text-muted-foreground" }, children: [] },
       "m3-av": { type: "Avatar", props: { size: "sm", className: "shrink-0 mt-0.5" }, children: ["m3-fb"] },
@@ -59,7 +59,7 @@ const sample: Sample = {
       // input footer
       footer: { type: "CardFooter", props: { className: "flex-col gap-2 px-4 py-3" }, children: ["modes", "input-row"] },
       modes: { type: "Stack", props: { direction: "row", gap: "1", wrap: true, className: "justify-center" }, children: ["p-fast", "p-deep", "p-think"] },
-      "p-fast": { type: "Button", props: { label: "⚡ Fast", variant: "secondary", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
+      "p-fast": { type: "Button", props: { label: "Fast", variant: "secondary", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "p-deep": { type: "Button", props: { label: "◎ Deep Search", variant: "ghost", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "p-think": { type: "Button", props: { label: "✦ Think", variant: "ghost", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "input-row": { type: "Stack", props: { direction: "row", gap: "2", align: "end", className: "w-full" }, children: ["ta", "send"] },
