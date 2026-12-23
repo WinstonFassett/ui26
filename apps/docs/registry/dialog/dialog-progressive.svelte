@@ -60,7 +60,12 @@
     if (defaultOpen) {
       // SSR may have set the open attribute (non-modal); promote to modal
       if (!dialogEl.matches(":modal")) {
-        if (dialogEl.open) dialogEl.close();
+        if (dialogEl.open) {
+          // close() queues a native "close" event; swallow it so onNativeClose
+          // below doesn't treat the promotion to modal as the user closing.
+          dialogEl.addEventListener("close", (e) => e.stopImmediatePropagation(), { once: true });
+          dialogEl.close();
+        }
         dialogEl.showModal();
       }
       machine.send("open");
@@ -125,7 +130,7 @@
 
 <dialog
   bind:this={dialogEl}
-  open={defaultOpen || undefined}
+  {...(defaultOpen ? { open: true } : {})}
   aria-labelledby={titleId}
   aria-describedby={description ? descId : undefined}
   data-state={isClosing ? "closed" : isOpen ? "open" : "closed"}

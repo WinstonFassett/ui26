@@ -7,10 +7,10 @@ Cross-framework UI primitives for React, Svelte, and Astro. Source-distributed �
 ## Install
 
 ```sh
-npx shadcn add https://winston-ui26.netlify.app/r/button.json
+npx shadcn add https://winston-ui26.netlify.app/r/react/button.json
 ```
 
-Replace `button` with any component name. [Full docs →](https://winston-ui26.netlify.app)
+Replace `react` with `svelte` or `astro`, and `button` with any component name. [Full docs →](https://winston-ui26.netlify.app)
 
 ## Dev
 
