@@ -16,7 +16,7 @@
 
 <button
   type="button"
-  aria-pressed={pressed}
+  aria-pressed={pressed ?? false}
   class={cn(toggle({ variant, size }), className)}
   {...rest}
 >

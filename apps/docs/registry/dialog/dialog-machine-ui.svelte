@@ -98,9 +98,16 @@
     requestOpen();
   }
 
-  $effect(() => {
-    if (!panelEl) return;
+  // Move a node to document.body so the overlay and panel escape any ancestor
+  // that clips or creates a containing block for `position: fixed`.
+  function portal(node: HTMLElement) {
+    document.body.appendChild(node);
+    return { destroy() { node.remove(); } };
+  }
 
+  $effect(() => {
+    // Bind even while the panel is unmounted: the open effects fire inside
+    // machine.send("open"), before the panel renders. Panel is read lazily.
     const unsubEffects = bindDialogEffects(
       machine,
       {
@@ -187,6 +194,7 @@
 
 {#if isVisible}
   <div
+    use:portal
     aria-hidden="true"
     data-state={closing ? "closed" : "open"}
     class="fixed inset-0 z-50 bg-black/50 supports-backdrop-filter:backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 duration-200"
@@ -195,10 +203,12 @@
 
 {#if isVisible}
   <div
+    use:portal
     bind:this={panelEl}
     id={titleId}
     role="dialog"
     aria-modal="true"
+    tabindex="-1"
     aria-labelledby="{titleId}-heading"
     aria-describedby={description ? descId : undefined}
     data-state={closing ? "closed" : "open"}

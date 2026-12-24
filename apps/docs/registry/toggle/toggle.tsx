@@ -12,7 +12,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
     <button
       ref={ref}
       type="button"
-      aria-pressed={pressed}
+      aria-pressed={pressed ?? false}
       className={cn(toggle({ variant, size }), className)}
       {...props}
     />

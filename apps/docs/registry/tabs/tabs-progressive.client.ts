@@ -1,4 +1,4 @@
-import { createTabsMachine, getSlotProps } from "./tabs-machine.vanilla";
+import { createTabsMachine, getSlotProps, getTabKeyTarget } from "./tabs-machine.vanilla";
 
 class Ui26Tabs extends HTMLElement {
   private machine: ReturnType<typeof createTabsMachine> | null = null;
@@ -59,12 +59,7 @@ class Ui26Tabs extends HTMLElement {
     // Keyboard nav on labels — drives atom, which drives DOM.
     labels.forEach((label, i) => {
       label.addEventListener("keydown", (e) => {
-        const next =
-          e.key === "ArrowRight" ? i + 1 :
-          e.key === "ArrowLeft"  ? i - 1 :
-          e.key === "Home"       ? 0 :
-          e.key === "End"        ? inputs.length - 1 :
-          null;
+        const next = getTabKeyTarget(e.key, i, inputs.length);
         if (next === null || !inputs[next]) return;
         e.preventDefault();
         this.machine?.activateTab(String(next));
