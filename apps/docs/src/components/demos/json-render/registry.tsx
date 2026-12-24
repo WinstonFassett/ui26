@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type ComponentProps } from "react";
 import { defineRegistry, type BaseComponentProps } from "@json-render/react";
 import { cn } from "@/lib/utils";
 import { Button as Btn } from "@registry/button/button.tsx";
@@ -133,6 +134,22 @@ function u<T extends Record<string, unknown>>(props: T): { [K in keyof T]: Exclu
   return out as { [K in keyof T]: Exclude<T[K], null> | undefined };
 }
 
+// Toggle is purely controlled; the preview owns the pressed state so samples
+// always render aria-pressed and flip on click, Space and Enter.
+function StatefulToggle({ pressed, onClick, ...rest }: ComponentProps<typeof ToggleRoot>) {
+  const [on, setOn] = useState(pressed ?? false);
+  return (
+    <ToggleRoot
+      {...rest}
+      pressed={on}
+      onClick={(e) => {
+        setOn((v) => !v);
+        onClick?.(e);
+      }}
+    />
+  );
+}
+
 export const { registry } = defineRegistry(catalog, {
   components: {
     // ── Pass-throughs (catalog props match component props 1:1) ──────────
@@ -154,7 +171,7 @@ export const { registry } = defineRegistry(catalog, {
     Separator: ({ props }: BaseComponentProps<SeparatorProps>) => <Sep {...u(props)} />,
     Toggle: ({ props }: BaseComponentProps<ToggleProps>) => {
       const { label, ...rest } = u(props);
-      return <ToggleRoot {...rest}>{label}</ToggleRoot>;
+      return <StatefulToggle {...rest}>{label}</StatefulToggle>;
     },
     Slider: ({ props }: BaseComponentProps<SliderProps>) => {
       const { value, ...rest } = u(props);
