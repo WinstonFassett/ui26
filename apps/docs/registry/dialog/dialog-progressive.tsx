@@ -149,7 +149,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
       data-state={isClosing ? "closed" : "open"}
       className={cn(
         dialogContent(),
-        "not-open:hidden backdrop:bg-black/50 backdrop:",
+        "not-open:hidden backdrop:bg-black/50 backdrop:supports-backdrop-filter:backdrop-blur-sm",
         className
       )}
       onKeyDown={(e) => {

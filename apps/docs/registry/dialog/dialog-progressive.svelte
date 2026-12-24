@@ -129,7 +129,7 @@
   aria-labelledby={titleId}
   aria-describedby={description ? descId : undefined}
   data-state={isClosing ? "closed" : isOpen ? "open" : "closed"}
-  class={cn(dialogContent(), "not-open:hidden backdrop:bg-black/50 backdrop:", className)}
+  class={cn(dialogContent(), "not-open:hidden backdrop:bg-black/50 backdrop:supports-backdrop-filter:backdrop-blur-sm", className)}
   onkeydown={(e) => { if (e.key === "Escape") { e.preventDefault(); machine.send("close"); } }}
 >
   <div class="flex flex-col gap-2 pr-8">

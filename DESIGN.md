@@ -152,8 +152,8 @@ None in editorial: every `--shadow-*` is `0 0 #0000` and `--highlight-inset` is 
 
 - Sidebar items: text-primary + `panel3` background
 - Links: underline, `text-underline-offset: 3px`, `text-decoration-thickness: 1px`
-- Solid background-tier swap on hover (`muted`, or a `color-mix` of the fill with foreground). No opacity fades, no lift shadows, no translate on press
-- Color and background may transition for 100ms; nothing moves
+- Hover swaps to a solid background tier (`muted`, or a `color-mix` of the fill with foreground) rather than fading opacity. Buttons may lift a shadow step on hover and press down 1px on active
+- Color, border, shadow and transform transition for 100 to 150ms with the standard ease-out curve
 
 ### Iconography
 
@@ -183,7 +183,7 @@ Logo: `mdi-state-machine` SVG (24×24, `currentColor`).
 
 ## Motion
 
-Minimal. `transition: left 0.15s` on switch thumbs; 100ms color and background transitions on hover. No page transitions, no fade-ins, no zoom or slide entrances on popovers and dialogs, no backdrop blur, no bouncing, no elastic curves. If something moves, it moves because it must.
+Transitions are welcome when they explain a change of state; keep them short (100 to 200ms) and ease-out. Dialogs, popovers, dropdowns and tooltips fade and zoom in and out, and slide a few pixels from their anchor side. The dialog backdrop blurs. Switch thumbs slide. No page transitions, no bouncing, no elastic curves, no looping decoration.
 
 ## Hero card pattern
 
