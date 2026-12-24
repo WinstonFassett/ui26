@@ -6,6 +6,7 @@ export const toggle = tv({
     "rounded-[var(--radius)] text-sm font-medium tracking-[-0.005em]",
     "transition-[background-color,box-shadow] duration-150",
     "outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "enabled:active:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))]",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
   ],

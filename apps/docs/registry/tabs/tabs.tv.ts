@@ -22,13 +22,14 @@ export const tabsTrigger = tv({
     variant: {
       pill: [
         "rounded-[var(--radius)] px-3 py-1 text-sm font-medium",
+        "not-data-[state=active]:hover:text-foreground not-data-[state=active]:active:bg-background/60",
         "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-[var(--shadow-xs)]",
       ],
       underline: [
         "px-4 pt-3 pb-1.5 -mb-px",
         "text-sm font-medium",
         "border-b-[1.5px] border-transparent",
-        "hover:text-foreground",
+        "hover:text-foreground not-data-[state=active]:hover:border-foreground/20 not-data-[state=active]:active:border-foreground/40",
         "data-[state=active]:border-accent data-[state=active]:text-foreground",
       ],
     },

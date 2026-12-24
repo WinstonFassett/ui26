@@ -25,6 +25,34 @@ This means: don't write a `*.astro` component with inline `<script>` blocks to m
 
 **Font stacks always end in a system fallback.** If a webfont 404s, the fallback has to carry the theme. Never stop at a single named font.
 
+## Interactive state checklist
+
+Every interactive component expresses each state that applies to it, in its `*.tv.ts`, with tint and border changes (never opacity fades). Walk this list when you add or edit a component.
+
+| State | How it reads | Rule |
+|---|---|---|
+| Rest | Normal look | Must be distinguishable as interactive without hovering (3:1 outline for fields, filled or bordered for buttons) |
+| Hover | Fill or border steps toward `--foreground`, e.g. `color-mix(in oklab, var(--x) 88%, var(--foreground))` | Not applied when disabled. Loses to invalid and focus-visible |
+| Pressed | One step darker than hover (`active:`) | Buttons also move down 1px. Native controls may skip it |
+| Focus-visible | 1.5px ring in `--ring` with a background offset | Always present, never removed. Beats hover |
+| Disabled | 50% opacity, no pointer events, `cursor-not-allowed` | Opacity is correct here, it is not a hover fade |
+| Invalid | `border-destructive` plus a 3px 20% halo | Beats hover and rest |
+| Selected / on / active | Different from hover: filled, underlined or `aria-pressed` | Selected plus hover must still read as selected |
+
+Where each applies today (update this when you change a component):
+
+| Component | Hover | Pressed | Focus | Disabled | Invalid | Selected |
+|---|---|---|---|---|---|---|
+| button | yes | yes | yes | yes | yes | n/a |
+| toggle | yes | yes | yes | yes | n/a | yes |
+| tabs | yes | yes | yes | yes | n/a | yes |
+| pagination | yes | yes | yes | yes | n/a | yes |
+| input, textarea | yes | n/a | yes | yes | yes | n/a |
+| checkbox, radio | yes | native | yes | yes | checkbox only | native |
+| switch | yes | yes | yes | yes | yes | yes |
+| slider | yes | native | yes | yes | n/a | n/a |
+| accordion, breadcrumb, dropdown item | yes | no | partial | partial | n/a | n/a |
+
 ## Token contract
 
 Every `[data-theme="<name>"]` block must define the full semantic surface (see [`themes.mdx` → Token contract](../src/content/docs/reference/themes.mdx) for the authoritative list — keep that doc in sync if the contract expands). If a consumer component reads `var(--success)` and the active theme didn't set it, you'll get nothing. No fallbacks at the call site — the theme must be complete.

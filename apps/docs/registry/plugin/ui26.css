@@ -582,6 +582,11 @@
     cursor: pointer;
     border-radius: min(var(--radius), 3px);
     accent-color: var(--primary);
+    transition-property: box-shadow;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
     &:focus-visible {
       --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1.5px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -599,6 +604,24 @@
     &:focus-visible {
       --tw-outline-style: none;
       outline-style: none;
+    }
+    &:enabled {
+      &:hover {
+        @media (hover: hover) {
+          --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+        }
+      }
+    }
+    &:enabled {
+      &:hover {
+        @media (hover: hover) {
+          --tw-ring-color: var(--foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            --tw-ring-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+          }
+        }
+      }
     }
     &:disabled {
       pointer-events: none;
@@ -1120,6 +1143,18 @@
     &:focus-visible {
       --tw-ring-offset-color: var(--background);
     }
+    &:enabled {
+      &:not(*[aria-invalid="true"]) {
+        &:hover {
+          @media (hover: hover) {
+            border-color: var(--input);
+            @supports (color: color-mix(in lab, red, red)) {
+              border-color: color-mix(in oklab,var(--input) 65%,var(--foreground));
+            }
+          }
+        }
+      }
+    }
     &:disabled {
       pointer-events: none;
     }
@@ -1230,6 +1265,12 @@
     &:focus-visible {
       --tw-ring-offset-color: var(--background);
     }
+    &:active {
+      background-color: var(--muted);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab,var(--muted) 80%,var(--foreground));
+      }
+    }
     &:disabled {
       pointer-events: none;
     }
@@ -1246,6 +1287,12 @@
         @supports (color: color-mix(in lab, red, red)) {
           background-color: color-mix(in oklab,var(--primary) 88%,var(--foreground));
         }
+      }
+    }
+    &:active {
+      background-color: var(--primary);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab,var(--primary) 78%,var(--foreground));
       }
     }
   }
@@ -1338,6 +1385,11 @@
     cursor: pointer;
     border-radius: calc(infinity * 1px);
     accent-color: var(--primary);
+    transition-property: box-shadow;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
     &:focus-visible {
       --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1.5px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1355,6 +1407,24 @@
     &:focus-visible {
       --tw-outline-style: none;
       outline-style: none;
+    }
+    &:enabled {
+      &:hover {
+        @media (hover: hover) {
+          --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+        }
+      }
+    }
+    &:enabled {
+      &:hover {
+        @media (hover: hover) {
+          --tw-ring-color: var(--foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            --tw-ring-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+          }
+        }
+      }
     }
     &:disabled {
       pointer-events: none;
@@ -1393,6 +1463,11 @@
     border-radius: var(--radius-pill,9999px);
     background-color: var(--muted);
     accent-color: var(--primary);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
     &:focus-visible {
       --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1.5px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1410,6 +1485,16 @@
     &:focus-visible {
       --tw-outline-style: none;
       outline-style: none;
+    }
+    &:enabled {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--muted);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab,var(--muted) 80%,var(--foreground));
+          }
+        }
+      }
     }
     &:disabled {
       pointer-events: none;
@@ -1494,11 +1579,55 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
     --tw-duration: 150ms;
     transition-duration: 150ms;
+    &:not(*:has(*:is(:checked))) {
+      &:not(*:has(*:is(:disabled))) {
+        &:hover {
+          @media (hover: hover) {
+            border-color: var(--input);
+            @supports (color: color-mix(in lab, red, red)) {
+              border-color: color-mix(in oklab,var(--input) 65%,var(--foreground));
+            }
+          }
+        }
+      }
+    }
+    &:not(*:has(*:is(:checked))) {
+      &:not(*:has(*:is(:disabled))) {
+        &:active {
+          background-color: var(--border);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab,var(--border) 80%,var(--foreground));
+          }
+        }
+      }
+    }
     &:has(*:is(:checked)) {
       border-color: var(--primary);
     }
     &:has(*:is(:checked)) {
       background-color: var(--primary);
+    }
+    &:has(*:is(:checked)) {
+      &:not(*:has(*:is(:disabled))) {
+        &:hover {
+          @media (hover: hover) {
+            background-color: var(--primary);
+            @supports (color: color-mix(in lab, red, red)) {
+              background-color: color-mix(in oklab,var(--primary) 88%,var(--foreground));
+            }
+          }
+        }
+      }
+    }
+    &:has(*:is(:checked)) {
+      &:not(*:has(*:is(:disabled))) {
+        &:active {
+          background-color: var(--primary);
+          @supports (color: color-mix(in lab, red, red)) {
+            background-color: color-mix(in oklab,var(--primary) 78%,var(--foreground));
+          }
+        }
+      }
     }
     &:has(*:is(:disabled)) {
       pointer-events: none;
@@ -1634,6 +1763,21 @@
     line-height: var(--tw-leading, var(--text-sm--line-height));
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
+    &:not(*[data-state="active"]) {
+      &:hover {
+        @media (hover: hover) {
+          color: var(--foreground);
+        }
+      }
+    }
+    &:not(*[data-state="active"]) {
+      &:active {
+        background-color: var(--background);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--background) 60%, transparent);
+        }
+      }
+    }
     &[data-state="active"] {
       background-color: var(--background);
     }
@@ -1660,6 +1804,24 @@
     &:hover {
       @media (hover: hover) {
         color: var(--foreground);
+      }
+    }
+    &:not(*[data-state="active"]) {
+      &:hover {
+        @media (hover: hover) {
+          border-color: var(--foreground);
+          @supports (color: color-mix(in lab, red, red)) {
+            border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+          }
+        }
+      }
+    }
+    &:not(*[data-state="active"]) {
+      &:active {
+        border-color: var(--foreground);
+        @supports (color: color-mix(in lab, red, red)) {
+          border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+        }
       }
     }
     &[data-state="active"] {
@@ -1712,6 +1874,18 @@
     }
     &:focus-visible {
       --tw-ring-offset-color: var(--background);
+    }
+    &:enabled {
+      &:not(*[aria-invalid="true"]) {
+        &:hover {
+          @media (hover: hover) {
+            border-color: var(--input);
+            @supports (color: color-mix(in lab, red, red)) {
+              border-color: color-mix(in oklab,var(--input) 65%,var(--foreground));
+            }
+          }
+        }
+      }
     }
     &:disabled {
       pointer-events: none;
@@ -1776,6 +1950,14 @@
     }
     &:focus-visible {
       --tw-ring-offset-color: var(--background);
+    }
+    &:enabled {
+      &:active {
+        background-color: var(--muted);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab,var(--muted) 80%,var(--foreground));
+        }
+      }
     }
     &:disabled {
       pointer-events: none;
