@@ -13,7 +13,7 @@ import DialogSvelte from "@registry/dialog/dialog-machine-ui.svelte";
 
 Uncontrolled — `defaultOpen` initializes state; `DialogTrigger` and `DialogClose` flip it. No external props needed.
 
-<div class="not-content grid grid-cols-2 gap-6 my-6">
+<div class="not-content grid grid-cols-1 gap-6 my-6 sm:grid-cols-2">
   <div>
     <p class="mb-2 text-xs font-semibold text-muted-foreground">React</p>
     <DialogDemo client:only="react" />
@@ -36,7 +36,7 @@ Parent owns `open` and `onOpenChange` (React) or uses `bind:open` (Svelte). Inte
 
 The trigger doesn't have to be inside the dialog. Set `data-dialog-open="{id}"` on `document.body` from anywhere — a nav item, a keyboard shortcut, a server action. The dialog watches via `MutationObserver`.
 
-<div class="not-content grid grid-cols-2 gap-6 my-6">
+<div class="not-content grid grid-cols-1 gap-6 my-6 sm:grid-cols-2">
   <div>
     <p class="mb-2 text-xs font-semibold text-muted-foreground">React</p>
     <DialogDistantDemo client:only="react" />
