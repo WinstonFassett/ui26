@@ -23,11 +23,12 @@ class Ui26HashTabs extends HTMLElement {
     this.tabs.forEach((tab, i) => {
       tab.setAttribute("tabindex", "0");
       tab.addEventListener("keydown", (e) => {
+        const count = this.tabs.length;
         const next =
-          e.key === "ArrowRight" ? i + 1 :
-          e.key === "ArrowLeft"  ? i - 1 :
+          e.key === "ArrowRight" ? (i + 1) % count :
+          e.key === "ArrowLeft"  ? (i - 1 + count) % count :
           e.key === "Home"       ? 0 :
-          e.key === "End"        ? this.tabs.length - 1 :
+          e.key === "End"        ? count - 1 :
           null;
         if (next === null || !this.tabs[next]) return;
         e.preventDefault();

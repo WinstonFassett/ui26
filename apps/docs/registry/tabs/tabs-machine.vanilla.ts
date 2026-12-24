@@ -35,13 +35,28 @@ export type SlotPropsMap = Record<string, string | boolean | number>;
 export const SLOT_PROPS: Record<"active" | "inactive", Record<TabsSlot, SlotPropsMap>> = {
   active: {
     trigger: { "aria-selected": true,  "data-state": "active",   tabindex: 0 },
-    content: { "data-state": "active" },
+    content: { "data-state": "active", tabindex: 0 },
   },
   inactive: {
     trigger: { "aria-selected": false, "data-state": "inactive", tabindex: -1 },
-    content: { "data-state": "inactive" },
+    content: { "data-state": "inactive", tabindex: -1 },
   },
 };
+
+/**
+ * WAI-ARIA tabs keyboard model: index of the tab to move to for `key`, or null
+ * when the key is not a tab-navigation key. ArrowLeft/ArrowRight wrap; Home/End jump.
+ */
+export function getTabKeyTarget(key: string, current: number, count: number): number | null {
+  if (count <= 0) return null;
+  switch (key) {
+    case "ArrowRight": return (current + 1) % count;
+    case "ArrowLeft":  return (current - 1 + count) % count;
+    case "Home":       return 0;
+    case "End":        return count - 1;
+    default:           return null;
+  }
+}
 
 /** Read slot props for a given (value, activeValue) pair. */
 export function getSlotProps(state: TabsState, slot: TabsSlot, value: string): SlotPropsMap {

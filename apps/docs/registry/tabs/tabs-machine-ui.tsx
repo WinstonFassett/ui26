@@ -16,6 +16,7 @@ import { tabsList, tabsTrigger, tabsContent } from "./tabs.tv";
 import {
   createTabsMachine,
   getSlotProps,
+  getTabKeyTarget,
   type TabsContext as TabsCtxShape,
   type TabsState,
 } from "./tabs-machine.vanilla";
@@ -124,8 +125,20 @@ export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
 
-export function TabsList({ className, ...props }: TabsListProps) {
-  return <div role="tablist" className={cn(tabsList(), className)} {...props} />;
+export function TabsList({ className, onKeyDown, ...props }: TabsListProps) {
+  // Automatic activation: arrow/Home/End move focus and click the target tab.
+  const handleKeyDown: HTMLAttributes<HTMLDivElement>["onKeyDown"] = (e) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
+    const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]:not(:disabled)'));
+    const current = tabs.findIndex((t) => t === document.activeElement);
+    const next = current < 0 ? null : getTabKeyTarget(e.key, current, tabs.length);
+    if (next === null) return;
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  };
+  return <div role="tablist" className={cn(tabsList(), className)} onKeyDown={handleKeyDown} {...props} />;
 }
 
 // ---------------------------------------------------------------------------
