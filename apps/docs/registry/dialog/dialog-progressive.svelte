@@ -4,7 +4,7 @@
   import { button } from "../button/button.tv";
   import { dialogContent, dialogTitle, dialogDescription } from "./dialog.tv";
   import { createDialogMachine, bindDialogEffects } from "./dialog-machine.vanilla";
-  import { createFocusSaver } from "../lib/dom-behaviors";
+  import { createFocusSaver, createScrollLock } from "../lib/dom-behaviors";
 
   type Props = {
     class?: string;
@@ -38,6 +38,7 @@
   const descId  = `dialog-desc-${Math.random().toString(36).slice(2)}`;
 
   const focusSaver = createFocusSaver();
+  const scrollLock = createScrollLock();
   const machine = createDialogMachine();
 
   let stateKey = $state("Closed");
@@ -70,6 +71,9 @@
     const unsubEffects = bindDialogEffects(machine, {
       SaveFocus:   () => focusSaver.activate(),
       RestoreFocus: () => focusSaver.deactivate(),
+      // Native showModal() traps focus but does not stop the page behind from scrolling.
+      LockScroll:   () => scrollLock.activate(),
+      UnlockScroll: () => scrollLock.deactivate(),
       OpenDialog: () => {
         dialogEl?.showModal();
         requestAnimationFrame(() => machine.send("ready"));
@@ -125,7 +129,7 @@
 
 <dialog
   bind:this={dialogEl}
-  open={defaultOpen || undefined}
+  {...(defaultOpen ? { open: true } : {})}
   aria-labelledby={titleId}
   aria-describedby={description ? descId : undefined}
   data-state={isClosing ? "closed" : isOpen ? "open" : "closed"}

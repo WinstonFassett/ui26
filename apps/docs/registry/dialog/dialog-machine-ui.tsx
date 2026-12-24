@@ -157,8 +157,8 @@ export function DialogContent({ children, className }: DialogContentProps) {
   const bgHider = useMemo(() => createBackgroundHider(() => panelRef.current), []);
 
   useEffect(() => {
-    if (!panelRef.current) return;
-
+    // Bind even while the panel is unmounted: the open effects fire inside
+    // machine.send("open"), before the panel renders. Panel is read lazily.
     const requestClose = () => {
       onOpenChange?.(false);
       if (!isControlled) machine.send("close");
@@ -236,6 +236,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         id={titleId}
         role="dialog"
         aria-modal="true"
+        tabIndex={-1}
         aria-labelledby={`${titleId}-heading`}
         data-state={closing ? "closed" : "open"}
         className={cn(

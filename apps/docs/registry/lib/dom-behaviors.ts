@@ -43,30 +43,44 @@ export function createFocusTrap(getContainer: () => Element | null) {
 
   return {
     activate() {
-      const container = getContainer();
-      if (!container) return;
-
+      // The container is resolved lazily: activate() can run before the panel is mounted.
       const handleKeydown = (e: KeyboardEvent) => {
         if (e.key !== 'Tab') return;
+        const container = getContainer();
+        if (!container) return;
         const tabbable = getTabbable(container);
         if (!tabbable.length) { e.preventDefault(); return; }
         const first = tabbable[0];
         const last = tabbable[tabbable.length - 1];
+        const active = document.activeElement;
+        if (!container.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
         if (e.shiftKey) {
-          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+          if (active === first || active === container) { e.preventDefault(); last.focus(); }
         } else {
-          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+          if (active === last) { e.preventDefault(); first.focus(); }
         }
       };
 
       document.addEventListener('keydown', handleKeydown);
-      cleanup = () => document.removeEventListener('keydown', handleKeydown);
 
-      // focus first tabbable on open
-      requestAnimationFrame(() => {
+      // focus first tabbable once the container exists (wait up to ~10 frames for it to mount)
+      let frame = 0;
+      let raf = 0;
+      const focusFirst = () => {
+        const container = getContainer();
+        if (!container) {
+          if (++frame < 10) raf = requestAnimationFrame(focusFirst);
+          return;
+        }
         const tabbable = getTabbable(container);
         (tabbable[0] ?? (container as HTMLElement)).focus?.();
-      });
+      };
+      raf = requestAnimationFrame(focusFirst);
+
+      cleanup = () => {
+        document.removeEventListener('keydown', handleKeydown);
+        cancelAnimationFrame(raf);
+      };
     },
     deactivate() {
       cleanup?.();
