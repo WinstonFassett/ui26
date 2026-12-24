@@ -240,7 +240,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         data-state={closing ? "closed" : "open"}
         className={cn(
           "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 sm:max-w-lg",
-          "rounded-lg border border-border bg-background p-6 shadow-lg outline-none",
+          "rounded-[var(--radius)] border border-border bg-background p-6 shadow-[var(--shadow-lg)] outline-none",
           "",
           "",
           "",
