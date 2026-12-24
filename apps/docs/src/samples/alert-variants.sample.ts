@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "alert-variants",
   kind: "atom",
   title: "Alert variants",
-  description: "All alert variants in one column, default, destructive, warning, success.",
+  description: "All alert variants in one column — default, destructive, warning, success.",
   componentName: "AlertVariants",
   relatedComponent: "alert",
   group: "variants",

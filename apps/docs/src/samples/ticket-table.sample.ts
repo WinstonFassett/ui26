@@ -6,7 +6,7 @@ const sample: Sample = {
   id: "ticket-table",
   kind: "block",
   title: "Ticket table",
-  description: "Issue list with repeat-driven rows, badge variants, checkbox state, and assignees driven by spec state.",
+  description: "Issue list with repeat-driven rows — badge variants, checkbox state, and assignees driven by spec state.",
   componentName: "TicketTable",
   category: "Productivity",
   order: 3,

@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "accordion-basic",
   kind: "atom",
   title: "Basic",
-  description: "Three accordion items, third open by default.",
+  description: "Three accordion items — third open by default.",
   componentName: "AccordionBasic",
   relatedComponent: "accordion",
   group: "basic",

@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "separator-examples",
   kind: "atom",
   title: "Separator",
-  description: "Horizontal divider in context, text above and below.",
+  description: "Horizontal divider in context — text above and below.",
   componentName: "SeparatorExamples",
   relatedComponent: "separator",
   group: "examples",

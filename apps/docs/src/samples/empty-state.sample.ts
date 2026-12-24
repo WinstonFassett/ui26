@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "empty-state",
   kind: "block",
   title: "Empty state",
-  description: "Centered empty state, eyebrow, headline, helper copy, primary CTA. For zero-data screens.",
+  description: "Centered empty state — eyebrow, headline, helper copy, primary CTA. For zero-data screens.",
   componentName: "EmptyState",
   category: "Marketing",
   order: 2,

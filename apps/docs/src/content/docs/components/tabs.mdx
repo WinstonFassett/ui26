@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Stateful tab switcher. DOM-agnostic state backend via tabs-machine.vanilla.ts, framework adapters wire to the same atom.
+description: Stateful tab switcher. DOM-agnostic state backend via tabs-machine.vanilla.ts — framework adapters wire to the same atom.
 ---
 
 import DocSingleShell from '@/components/demos/DocSingleShell.astro'
@@ -13,7 +13,7 @@ import TabsSvelteDemo from "@registry/tabs/tabs-machine-ui-demo.svelte";
 
 ## Controlled mode
 
-Parent owns `value` and `onValueChange` (React) or uses `bind:value` (Svelte). The state-layer atom mirrors the prop bidirectionally, clicks update parent state; parent updates flow back into the active tab.
+Parent owns `value` and `onValueChange` (React) or uses `bind:value` (Svelte). The state-layer atom mirrors the prop bidirectionally — clicks update parent state; parent updates flow back into the active tab.
 
 <div class="not-content grid grid-cols-2 gap-6 my-6">
   <div>
@@ -28,7 +28,7 @@ Parent owns `value` and `onValueChange` (React) or uses `bind:value` (Svelte). T
 
 ## Uncontrolled (live)
 
-Same state-layer atom drives both, React reads via `useSyncExternalStore`, Svelte via context + store-protocol bridge.
+Same state-layer atom drives both — React reads via `useSyncExternalStore`, Svelte via context + store-protocol bridge.
 
 <div class="not-content my-6">
   <TabsDemo client:only="react" />

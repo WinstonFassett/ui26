@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "ticket-card",
   kind: "block",
   title: "Ticket card",
-  description: "Card with priority badge, tag chips, and a primary action, for surfacing a single issue.",
+  description: "Card with priority badge, tag chips, and a primary action — for surfacing a single issue.",
   componentName: "TicketCard",
   category: "Cards",
   order: 1,

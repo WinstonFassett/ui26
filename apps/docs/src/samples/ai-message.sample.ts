@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "ai-message",
   kind: "block",
   title: "AI message thread",
-  description: "Card showing one user/assistant exchange, role eyebrow, message body, and a quiet provenance footer. For chat surfaces and inline copilots.",
+  description: "Card showing one user/assistant exchange — role eyebrow, message body, and a quiet provenance footer. For chat surfaces and inline copilots.",
   componentName: "AiMessage",
   category: "AI",
   order: 1,

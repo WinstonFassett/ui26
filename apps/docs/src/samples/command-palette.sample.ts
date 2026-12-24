@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "command-palette",
   kind: "block",
   title: "Command palette",
-  description: "Search-first action launcher, Input header, suggestion rows with keyboard hint chips. Static markup; wire your own keyboard handler.",
+  description: "Search-first action launcher — Input header, suggestion rows with keyboard hint chips. Static markup; wire your own keyboard handler.",
   componentName: "CommandPalette",
   category: "Productivity",
   order: 2,

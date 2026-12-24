@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "confirm-dialog",
   kind: "block",
   title: "Confirm dialog",
-  description: "Destructive action confirmation, title, description, typed confirmation input, and danger/cancel buttons.",
+  description: "Destructive action confirmation — title, description, typed confirmation input, and danger/cancel buttons.",
   componentName: "ConfirmDialog",
   category: "Forms",
   order: 10,

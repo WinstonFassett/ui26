@@ -69,7 +69,7 @@ const sample: Sample = {
   id: "color-palette",
   kind: "block",
   title: "Color palette",
-  description: "Semantic color token swatches, background, foreground, card, accent, status tones. Reflects the active theme.",
+  description: "Semantic color token swatches — background, foreground, card, accent, status tones. Reflects the active theme.",
   componentName: "ColorPalette",
   category: "Design System",
   order: 5,

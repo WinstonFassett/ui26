@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "kpi-strip",
   kind: "block",
   title: "KPI strip",
-  description: "Three-column metric strip, label, value, delta, for dashboard headers and overview banners.",
+  description: "Three-column metric strip — label, value, delta — for dashboard headers and overview banners.",
   componentName: "KpiStrip",
   category: "Cards",
   order: 3,

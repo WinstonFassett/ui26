@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "button-sizes",
   kind: "atom",
   title: "Button sizes",
-  description: "All button sizes in one row, sm, default, lg, icon.",
+  description: "All button sizes in one row — sm, default, lg, icon.",
   componentName: "ButtonSizes",
   relatedComponent: "button",
   group: "sizes",

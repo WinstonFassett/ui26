@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "accordion-card",
   kind: "block",
   title: "Accordion card",
-  description: "FAQ card using native details/summary accordion, first item open by default.",
+  description: "FAQ card using native details/summary accordion — first item open by default.",
   componentName: "AccordionCard",
   category: "Feedback",
   order: 6,
@@ -31,7 +31,7 @@ const sample: Sample = {
       },
       "content-1": {
         type: "AccordionContent",
-        props: { text: "A typed state-machine library, composable, framework-agnostic, zero config." },
+        props: { text: "A typed state-machine library — composable, framework-agnostic, zero config." },
         children: [],
       },
 
@@ -43,7 +43,7 @@ const sample: Sample = {
       },
       "content-2": {
         type: "AccordionContent",
-        props: { text: "Pass persist: 'key' to useMachine, survives remounts and page reloads." },
+        props: { text: "Pass persist: 'key' to useMachine — survives remounts and page reloads." },
         children: [],
       },
 
@@ -55,7 +55,7 @@ const sample: Sample = {
       },
       "content-3": {
         type: "AccordionContent",
-        props: { text: "Yes, built on native details/summary, zero JS overhead." },
+        props: { text: "Yes — built on native details/summary, zero JS overhead." },
         children: [],
       },
     },

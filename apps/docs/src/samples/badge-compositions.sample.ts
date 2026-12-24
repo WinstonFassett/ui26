@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "badge-compositions",
   kind: "block",
   title: "Badge compositions",
-  description: "Status, priority, and tag badge rows, realistic combinations showing variant × semantic-color usage.",
+  description: "Status, priority, and tag badge rows — realistic combinations showing variant × semantic-color usage.",
   componentName: "BadgeCompositions",
   category: "Feedback",
   order: 2,

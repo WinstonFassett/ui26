@@ -145,7 +145,7 @@ const sample: Sample = {
       rd1: { type: "Checkbox", props: { id: "rd1", checked: true }, children: [] },
       "rd-lbl1": {
         type: "FieldLabel",
-        props: { text: "Free, up to 3 machines", htmlFor: "rd1" },
+        props: { text: "Free — up to 3 machines", htmlFor: "rd1" },
         children: [],
       },
       "rd-item2": {

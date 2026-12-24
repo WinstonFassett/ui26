@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "tooltip-card",
   kind: "block",
   title: "Tooltip card",
-  description: "Hover any button to see a delayed tooltip, Matchina state machine, Floating UI positioning.",
+  description: "Hover any button to see a delayed tooltip — Matchina state machine, Floating UI positioning.",
   componentName: "TooltipCard",
   category: "Feedback",
   order: 7,

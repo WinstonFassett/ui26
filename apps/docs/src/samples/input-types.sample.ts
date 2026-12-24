@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "input-types",
   kind: "atom",
   title: "Input types",
-  description: "Common input types, text, email, password, search.",
+  description: "Common input types — text, email, password, search.",
   componentName: "InputTypes",
   relatedComponent: "input",
   group: "types",

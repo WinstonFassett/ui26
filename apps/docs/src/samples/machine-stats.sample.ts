@@ -43,7 +43,7 @@ const sample: Sample = {
         children: [],
       },
 
-      // ── Bar chart, 7 explicit columns ────────────────────────────────────
+      // ── Bar chart — 7 explicit columns ────────────────────────────────────
       chart: {
         type: "Stack",
         props: { direction: "row", align: "end", gap: "0", className: "gap-1.5 h-20" },
@@ -75,7 +75,7 @@ const sample: Sample = {
 
       divider: { type: "Separator", props: { className: "my-4" }, children: [] },
 
-      // ── Stats grid, 3 explicit stat columns ──────────────────────────────
+      // ── Stats grid — 3 explicit stat columns ──────────────────────────────
       "stats-grid": {
         type: "Grid",
         props: { cols: "3", gap: "4" },

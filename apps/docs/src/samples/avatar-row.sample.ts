@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "avatar-row",
   kind: "block",
   title: "Avatar row",
-  description: "Team avatar strip showing members alongside size variants, sm, default, lg, xl.",
+  description: "Team avatar strip showing members alongside size variants — sm, default, lg, xl.",
   componentName: "AvatarRow",
   category: "People",
   order: 1,

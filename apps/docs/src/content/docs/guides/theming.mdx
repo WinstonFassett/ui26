@@ -3,7 +3,7 @@ title: Theming
 description: How ui26 themes work, how to install one, and how to build your own.
 ---
 
-ui26 uses the same CSS variable token contract as shadcn/ui, `--background`, `--primary`, `--foreground`, and so on. The styling layer is tailwind-variants instead of CVA, but the token names are identical.
+ui26 uses the same CSS variable token contract as shadcn/ui — `--background`, `--primary`, `--foreground`, and so on. The styling layer is tailwind-variants instead of CVA, but the token names are identical.
 
 ## Token palette
 
@@ -100,7 +100,7 @@ These are the semantic color tokens every ui26 theme defines. Toggle the theme p
 
 ## Already on shadcn?
 
-Your existing theme works as-is. Install any ui26 component and it picks up your CSS variables automatically, nothing to configure.
+Your existing theme works as-is. Install any ui26 component and it picks up your CSS variables automatically — nothing to configure.
 
 If you want to try a different palette, see [available themes](#available-themes) below.
 
@@ -146,14 +146,14 @@ Set `data-theme` on `<html>` to switch:
 
 The docs site ships a working picker. It's not extracted into a standalone package yet, but you can copy it from the repo:
 
-- [`ThemeProvider.astro`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/components/starlight/ThemeProvider.astro), pre-paint script that reads `localStorage` and sets `data-theme` before first render (no flash)
-- [`theme-picker.tsx`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/components/starlight/theme-picker.tsx), dropdown + light/dark/auto toggle
+- [`ThemeProvider.astro`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/components/starlight/ThemeProvider.astro) — pre-paint script that reads `localStorage` and sets `data-theme` before first render (no flash)
+- [`theme-picker.tsx`](https://github.com/WinstonFassett/ui26/tree/main/apps/docs/src/components/starlight/theme-picker.tsx) — dropdown + light/dark/auto toggle
 
 Add your theme keys to the `THEMES` array in each file.
 
 ## Custom themes
 
-Create a CSS file with two blocks: one for light, one for dark. The dark block only needs tokens whose values actually change, everything else cascades from the light block.
+Create a CSS file with two blocks: one for light, one for dark. The dark block only needs tokens whose values actually change — everything else cascades from the light block.
 
 ```css
 [data-theme="sunset"] {
@@ -189,7 +189,7 @@ Import in your global stylesheet:
 
 ### Token contract
 
-Every theme must define all of these. Shadows must be explicitly `none`, never omit them.
+Every theme must define all of these. Shadows must be explicitly `none` — never omit them.
 
 **Surfaces**
 `--background` `--foreground` `--card` `--card-foreground` `--popover` `--popover-foreground`

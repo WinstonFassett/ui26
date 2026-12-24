@@ -24,7 +24,7 @@ function computeLone(blocks: typeof blocks): boolean[] {
       col = 0; // full always resets to start of next row
     } else {
       if (col === 0) {
-        // starts a row, check if next item also auto and fits
+        // starts a row — check if next item also auto and fits
         const nextIsAuto = i + 1 < blocks.length && blocks[i + 1].span !== "full";
         if (!nextIsAuto) lone[i] = true;
         else col = 1;

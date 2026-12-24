@@ -11,7 +11,7 @@ import DialogSvelte from "@registry/dialog/dialog-machine-ui.svelte";
 
 ## Basic
 
-Uncontrolled, `defaultOpen` initializes state; `DialogTrigger` and `DialogClose` flip it. No external props needed.
+Uncontrolled — `defaultOpen` initializes state; `DialogTrigger` and `DialogClose` flip it. No external props needed.
 
 <div class="not-content grid grid-cols-2 gap-6 my-6">
   <div>
@@ -26,7 +26,7 @@ Uncontrolled, `defaultOpen` initializes state; `DialogTrigger` and `DialogClose`
 
 ## Controlled mode
 
-Parent owns `open` and `onOpenChange` (React) or uses `bind:open` (Svelte). Internal triggers fire `onOpenChange` instead of mutating internal state, the parent decides whether to honor the request.
+Parent owns `open` and `onOpenChange` (React) or uses `bind:open` (Svelte). Internal triggers fire `onOpenChange` instead of mutating internal state — the parent decides whether to honor the request.
 
 <div class="not-content my-6">
   <DialogControlledDemo client:only="react" />
@@ -34,7 +34,7 @@ Parent owns `open` and `onOpenChange` (React) or uses `bind:open` (Svelte). Inte
 
 ## Distant trigger
 
-The trigger doesn't have to be inside the dialog. Set `data-dialog-open="{id}"` on `document.body` from anywhere, a nav item, a keyboard shortcut, a server action. The dialog watches via `MutationObserver`.
+The trigger doesn't have to be inside the dialog. Set `data-dialog-open="{id}"` on `document.body` from anywhere — a nav item, a keyboard shortcut, a server action. The dialog watches via `MutationObserver`.
 
 <div class="not-content grid grid-cols-2 gap-6 my-6">
   <div>
@@ -51,7 +51,7 @@ The trigger doesn't have to be inside the dialog. Set `data-dialog-open="{id}"` 
 
 ## Dynamic content
 
-Pre-fetch data, then flip `open` to `true` once it's ready. The trigger shows a loading state while the promise resolves, then the dialog opens with content already rendered, all via the prop API.
+Pre-fetch data, then flip `open` to `true` once it's ready. The trigger shows a loading state while the promise resolves, then the dialog opens with content already rendered — all via the prop API.
 
 <div class="not-content my-6">
   <DialogDynamicDemo client:only="react" />

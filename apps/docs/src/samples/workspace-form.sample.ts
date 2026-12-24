@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "workspace-form",
   kind: "block",
   title: "Workspace form",
-  description: "Two-column settings form, text fields, an inline error state, and a confidence slider.",
+  description: "Two-column settings form — text fields, an inline error state, and a confidence slider.",
   componentName: "WorkspaceForm",
   category: "Forms",
   order: 2,
@@ -64,7 +64,7 @@ const sample: Sample = {
       },
       "err-email": {
         type: "FieldError",
-        props: { text: "Already in use, try signing in instead" },
+        props: { text: "Already in use — try signing in instead" },
         children: [],
       },
       "f-search": {

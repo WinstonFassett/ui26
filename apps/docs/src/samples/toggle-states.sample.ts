@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "toggle-states",
   kind: "atom",
   title: "Toggle states",
-  description: "All toggle variants and sizes in one row, default, pressed, outline, ghost, icon, sm, disabled.",
+  description: "All toggle variants and sizes in one row — default, pressed, outline, ghost, icon, sm, disabled.",
   componentName: "ToggleStates",
   relatedComponent: "toggle",
   group: "states",

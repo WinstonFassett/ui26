@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "progress-card",
   kind: "block",
   title: "Progress card",
-  description: "Upload queue with three progress rows, label/percentage header and a Progress bar per file.",
+  description: "Upload queue with three progress rows — label/percentage header and a Progress bar per file.",
   componentName: "ProgressCard",
   category: "Feedback",
   order: 4,

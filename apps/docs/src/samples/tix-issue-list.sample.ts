@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "tix-issue-list",
   kind: "block",
   title: "Issue list",
-  description: "Grouped ticket list in the style of tix, status dot, priority bar, type badge, and date. Tests dense row layouts with the design system.",
+  description: "Grouped ticket list in the style of tix — status dot, priority bar, type badge, and date. Tests dense row layouts with the design system.",
   componentName: "TixIssueList",
   category: "Productivity",
   order: 11,

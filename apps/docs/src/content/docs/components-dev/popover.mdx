@@ -34,8 +34,8 @@ Uses the browser's [Popover API](https://developer.mozilla.org/en-US/docs/Web/AP
 
 ## Under the hood
 
-- **Machine**: `Closed → Opening → Open → Closing → Closed`, four states, four events (`open`, `ready`, `close`, `done`)
+- **Machine**: `Closed → Opening → Open → Closing → Closed` — four states, four events (`open`, `ready`, `close`, `done`)
 - **Effects**: `Opening` emits `StartPositioner`, `Closing` emits `StopPositioner` + `AnimateClose`
-- **Effector**: each framework binds `@floating-ui/dom` via `bindPopoverEffects`, refs and positioning live in the view, machine stays DOM-free
+- **Effector**: each framework binds `@floating-ui/dom` via `bindPopoverEffects` — refs and positioning live in the view, machine stays DOM-free
 - **CSS vars**: position written as `--x` / `--y` on the floating element, read via `style="left: var(--x); top: var(--y)"`
 - **Native variant**: `popover="manual"` gives browser-managed stacking context and top-layer placement; `popovertarget` links trigger declaratively; CSS anchor positioning (`anchor-name` / `position-anchor`) replaces Floating UI where available

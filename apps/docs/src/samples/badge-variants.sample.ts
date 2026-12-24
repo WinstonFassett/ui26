@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "badge-variants",
   kind: "atom",
   title: "Badge variants",
-  description: "All badge variants in one row, default, secondary, outline, ghost, destructive.",
+  description: "All badge variants in one row — default, secondary, outline, ghost, destructive.",
   componentName: "BadgeVariants",
   relatedComponent: "badge",
   group: "variants",

@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "context-menu",
   kind: "block",
   title: "Context menu",
-  description: "Ticket action context menu with keyboard shortcuts, grouped by separator, right-click pattern.",
+  description: "Ticket action context menu with keyboard shortcuts, grouped by separator — right-click pattern.",
   componentName: "ContextMenu",
   category: "Overlays",
   order: 1,

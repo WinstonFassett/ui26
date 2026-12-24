@@ -8,7 +8,7 @@ import { Textarea as TextareaReact } from "@registry/textarea/textarea.tsx";
 import TextareaSvelte from "@registry/textarea/textarea.svelte";
 import TextareaAstro from "@registry/textarea/textarea.astro";
 
-Same `Textarea` rendered three times per row, React, Svelte, Astro. No `variant` or `size` prop: error state comes from `aria-invalid`, height grows with content via `field-sizing-content`.
+Same `Textarea` rendered three times per row — React, Svelte, Astro. No `variant` or `size` prop: error state comes from `aria-invalid`, height grows with content via `field-sizing-content`.
 
 ## Default
 
@@ -36,7 +36,7 @@ Same `Textarea` rendered three times per row, React, Svelte, Astro. No `variant`
 
 ## Under the hood
 
-- **Shared config:** `apps/docs/registry/Textarea/Textarea.tv.ts`, base classes only, no variants today.
-- **Wrappers:** `apps/docs/registry/Textarea/Textarea.{tsx,svelte,astro}`, thin passthroughs rendering `<textarea>`.
+- **Shared config:** `apps/docs/registry/Textarea/Textarea.tv.ts` — base classes only, no variants today.
+- **Wrappers:** `apps/docs/registry/Textarea/Textarea.{tsx,svelte,astro}` — thin passthroughs rendering `<textarea>`.
 - **Auto-grow:** `field-sizing-content` lets the textarea grow with its content without JS.
 - **Error state:** pass `aria-invalid` rather than a prop.

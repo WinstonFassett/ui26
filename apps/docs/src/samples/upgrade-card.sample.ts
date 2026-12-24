@@ -4,7 +4,7 @@ const sample: Sample = {
   id: "upgrade-card",
   kind: "block",
   title: "Upgrade card",
-  description: "Card with body copy and a footer CTA, for plan upgrades and conversion prompts.",
+  description: "Card with body copy and a footer CTA — for plan upgrades and conversion prompts.",
   componentName: "UpgradeCard",
   category: "Marketing",
   order: 1,

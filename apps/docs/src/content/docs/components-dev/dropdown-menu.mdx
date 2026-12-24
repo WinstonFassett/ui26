@@ -7,7 +7,7 @@ description: Dropdown menu across React and Svelte, reusing the Popover state ma
 import { DropdownMenuDemo } from "@registry/dropdown-menu/dropdown-menu-machine-ui-demo.tsx";
 import DropdownMenuSvelte from "@registry/dropdown-menu/dropdown-menu-machine-ui.svelte";
 
-Dropdown reuses `createPopoverMachine()` directly, same `Closed → Opening → Open → Closing → Closed` states. `bottom-start` placement and outside-click dismissal added. Item selection closes the menu. Keyboard navigation is deferred.
+Dropdown reuses `createPopoverMachine()` directly — same `Closed → Opening → Open → Closing → Closed` states. `bottom-start` placement and outside-click dismissal added. Item selection closes the menu. Keyboard navigation is deferred.
 
 ## Basic
 
@@ -25,8 +25,8 @@ Dropdown reuses `createPopoverMachine()` directly, same `Closed → Opening → 
 
 ## Under the hood
 
-- **Machine**: reused `createPopoverMachine()`, no new state needed for open/close
+- **Machine**: reused `createPopoverMachine()` — no new state needed for open/close
 - **Placement**: `bottom-start` instead of `bottom` (left-aligned to trigger)
 - **Outside click**: `mousedown` listener registered in the effector, cleaned up on unmount
 - **Item selection**: `close` event on click, `onSelect` callback fires before close
-- **Keyboard nav**: deferred, follow-up spike
+- **Keyboard nav**: deferred — follow-up spike

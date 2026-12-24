@@ -11,7 +11,7 @@ import { Label as LabelReact } from "@registry/label/label.tsx";
 import LabelSvelte from "@registry/label/label.svelte";
 import LabelAstro from "@registry/label/label.astro";
 
-Same `Checkbox` rendered three times per row, React, Svelte, Astro. Native `<input type="checkbox">` themed via Tailwind's `accent-color`. No JS, no state.
+Same `Checkbox` rendered three times per row — React, Svelte, Astro. Native `<input type="checkbox">` themed via Tailwind's `accent-color`. No JS, no state.
 
 ## Default
 
@@ -56,7 +56,7 @@ Same `Checkbox` rendered three times per row, React, Svelte, Astro. Native `<inp
 
 ## Under the hood
 
-- **Shared config:** `apps/docs/registry/Checkbox/Checkbox.tv.ts`, base classes only, no variants.
-- **Wrappers:** `apps/docs/registry/Checkbox/Checkbox.{tsx,svelte,astro}`, thin passthroughs rendering `<input type="checkbox">`.
-- **Theming:** `accent-primary` maps the native checkbox color to our primary token, zero custom SVG, browser-native rendering.
+- **Shared config:** `apps/docs/registry/Checkbox/Checkbox.tv.ts` — base classes only, no variants.
+- **Wrappers:** `apps/docs/registry/Checkbox/Checkbox.{tsx,svelte,astro}` — thin passthroughs rendering `<input type="checkbox">`.
+- **Theming:** `accent-primary` maps the native checkbox color to our primary token — zero custom SVG, browser-native rendering.
 - **Error state:** pass `aria-invalid` rather than a prop.
