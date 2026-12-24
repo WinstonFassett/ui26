@@ -19,7 +19,7 @@ const sample: Sample = {
       s1: { type: "Button", props: { label: "Button", size: "sm" }, children: [] },
       s2: { type: "Button", props: { label: "Button" }, children: [] },
       s3: { type: "Button", props: { label: "Button", size: "lg" }, children: [] },
-      s4: { type: "Button", props: { label: "✦", size: "icon" }, children: [] },
+      s4: { type: "Button", props: { label: "⚡", size: "icon" }, children: [] },
     },
   },
 }

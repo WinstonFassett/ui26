@@ -59,7 +59,7 @@ const sample: Sample = {
       // input footer
       footer: { type: "CardFooter", props: { className: "flex-col gap-2 px-4 py-3" }, children: ["modes", "input-row"] },
       modes: { type: "Stack", props: { direction: "row", gap: "1", wrap: true, className: "justify-center" }, children: ["p-fast", "p-deep", "p-think"] },
-      "p-fast": { type: "Button", props: { label: "Fast", variant: "secondary", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
+      "p-fast": { type: "Button", props: { label: "⚡ Fast", variant: "secondary", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "p-deep": { type: "Button", props: { label: "◎ Deep Search", variant: "ghost", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "p-think": { type: "Button", props: { label: "✦ Think", variant: "ghost", size: "sm", className: "h-7 px-3 text-xs" }, children: [] },
       "input-row": { type: "Stack", props: { direction: "row", gap: "2", align: "end", className: "w-full" }, children: ["ta", "send"] },

@@ -177,8 +177,6 @@ No icon library. All icons are Unicode glyphs in Geist Mono:
 | `⚠` | Warning |
 | `ℹ` | Info |
 
-No emoji anywhere (replace `⚡` with `✦`).
-
 Logo: `mdi-state-machine` SVG (24×24, `currentColor`).
 
 ## Motion
