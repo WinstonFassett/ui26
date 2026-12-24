@@ -16,7 +16,7 @@ const sample: Sample = {
       header: { type: "CardHeader", props: {}, children: ["label", "title"] },
       label: {
         type: "CardDescription",
-        props: { text: "Accordion", className: "font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute" },
+        props: { text: "Accordion", className: "text-xs text-text-mute" },
         children: [],
       },
       title: { type: "CardTitle", props: { text: "FAQ" }, children: [] },

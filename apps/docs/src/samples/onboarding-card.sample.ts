@@ -16,7 +16,7 @@ const sample: Sample = {
       header: { type: "CardHeader", props: {}, children: ["label", "title"] },
       label: {
         type: "CardDescription",
-        props: { text: "Onboarding", className: "font-mono text-[10px] tracking-[0.08em] uppercase text-text-mute" },
+        props: { text: "Onboarding", className: "text-xs text-text-mute" },
         children: [],
       },
       title: { type: "CardTitle", props: { text: "Connect your first machine" }, children: [] },
@@ -39,7 +39,7 @@ const sample: Sample = {
       },
       "step-label": {
         type: "Text",
-        props: { content: "Step 2 of 4", mono: true, muted: true, className: "text-[10px] uppercase tracking-[0.06em]" },
+        props: { content: "Step 2 of 4", muted: true, className: "text-xs " },
         children: [],
       },
       "step-pct": {

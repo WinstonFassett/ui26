@@ -70,7 +70,7 @@ export const buttonsSpec = {
   root: "root",
   elements: {
     root: { type: "Stack", props: { direction: "col", gap: "5" }, children: ["variants", "sizes"] },
-    variants: { type: "Stack", props: { direction: "row", gap: "2", align: "center" }, children: ["b-default", "b-secondary", "b-outline", "b-ghost", "b-destructive"] },
+    variants: { type: "Stack", props: { direction: "row", gap: "2", align: "center", className: "flex-wrap" }, children: ["b-default", "b-secondary", "b-outline", "b-ghost", "b-destructive"] },
     "b-default":     { type: "Button", props: { label: "Create ticket",  variant: "default"      }, children: [] },
     "b-secondary":   { type: "Button", props: { label: "Save changes",   variant: "secondary"    }, children: [] },
     "b-outline":     { type: "Button", props: { label: "Cancel",         variant: "outline"      }, children: [] },

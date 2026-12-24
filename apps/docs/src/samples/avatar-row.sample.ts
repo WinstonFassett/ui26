@@ -19,7 +19,7 @@ const sample: Sample = {
       },
       "team-label": {
         type: "Text",
-        props: { content: "Team", mono: true, muted: true, className: "text-[10px] uppercase tracking-[0.06em] shrink-0" },
+        props: { content: "Team", muted: true, className: "text-xs shrink-0" },
         children: [],
       },
       "team-avatars": {
@@ -47,7 +47,7 @@ const sample: Sample = {
       },
       "sizes-label": {
         type: "Text",
-        props: { content: "Sizes", mono: true, muted: true, className: "text-[10px] uppercase tracking-[0.06em] shrink-0" },
+        props: { content: "Sizes", muted: true, className: "text-xs shrink-0" },
         children: [],
       },
       "sizes-avatars": {

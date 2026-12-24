@@ -29,7 +29,7 @@ const sample: Sample = {
       },
       "cb-heading": {
         type: "Text",
-        props: { content: "Checkbox", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Checkbox", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "cb-list": {
@@ -79,7 +79,7 @@ const sample: Sample = {
       },
       "sw-heading": {
         type: "Text",
-        props: { content: "Switch", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Switch", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "sw-list": {
@@ -129,7 +129,7 @@ const sample: Sample = {
       },
       "rd-heading": {
         type: "Text",
-        props: { content: "Radio group", mono: true, size: "xs", className: "uppercase tracking-[0.06em] text-muted-foreground" },
+        props: { content: "Radio group", size: "xs", className: "text-muted-foreground" },
         children: [],
       },
       "rd-list": {

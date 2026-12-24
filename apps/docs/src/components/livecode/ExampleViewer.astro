@@ -22,7 +22,7 @@ const base = `ex-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|
 
   <div class="ex-header relative flex items-end justify-between gap-4 px-3.5 border-b border-border shrink-0">
     <div class="min-w-0 py-3">
-      <div class="font-mono text-[9px] uppercase tracking-widest text-accent mb-0.5">
+      <div class="text-xs font-medium text-accent mb-0.5">
         {region.section}
       </div>
       <div class="text-[13px] font-semibold text-foreground truncate">
@@ -47,10 +47,10 @@ const base = `ex-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|
       {(description || (deps && deps.length > 0)) && (
         <div class="shrink-0 px-5 py-2.5 border-t border-border flex items-baseline gap-4">
           {description && (
-            <p class="text-[11.5px] text-muted-foreground leading-snug">{description}</p>
+            <p class="text-xs text-muted-foreground leading-snug">{description}</p>
           )}
           {deps && deps.length > 0 && (
-            <span class="font-mono text-[10px] text-muted-foreground/60 whitespace-nowrap shrink-0">
+            <span class="font-mono text-[11px] text-muted-foreground whitespace-nowrap shrink-0">
               {deps.join(" · ")}
             </span>
           )}

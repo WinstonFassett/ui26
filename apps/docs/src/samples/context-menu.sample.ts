@@ -24,7 +24,7 @@ const sample: Sample = {
       },
       label: {
         type: "Text",
-        props: { content: "Menu (right-click)", mono: true, muted: true, className: "text-[10px] tracking-[0.08em] uppercase" },
+        props: { content: "Menu (right-click)", muted: true, className: "text-xs " },
         children: [],
       },
       title: { type: "Heading", props: { text: "Ticket actions", level: "h3" }, children: [] },

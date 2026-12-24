@@ -12,7 +12,7 @@ export function DocCodeBlock({ files }: { files: RenderedFiles }) {
   const file = files[fw];
 
   return (
-    <div className="flex flex-col border border-border bg-card">
+    <div className="flex flex-col rounded-[var(--radius)] overflow-hidden border border-border bg-card">
       <FwTabs fw={fw} setFw={setFw} fileLabel={file.filename} />
       <div
         className={SHIKI_CLASSES}

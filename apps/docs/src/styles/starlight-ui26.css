@@ -48,7 +48,7 @@
   /* Type scale — set Starlight's prose vars instead of overriding rules.
    * Starlight's own prose rules already include `:not(:where(.not-content *))`,
    * so blocks/showcases inside `.not-content` keep their Tailwind utilities. */
-  --sl-text-h1: clamp(40px, 6vw, 60px);
+  --sl-text-h1: clamp(36px, 5vw, 48px);
   --sl-text-h2: 24px;
   --sl-text-h3: 16px;
   --sl-text-body: 15px;
@@ -154,26 +154,23 @@ select[aria-label="Select theme"] {
 }
 .sidebar-content { padding: 14px 0; }
 
-/* Section / group titles: mono uppercase micro-label */
+/* Section / group titles: sentence-case sans, one step heavier than links */
 .sidebar-content .group > summary,
 .sidebar-content .large {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sl-color-gray-3);
+  font-size: 12px;
+  color: var(--sl-color-text);
   padding: 16px 16px 6px;
-  font-weight: 400;
+  font-weight: 600;
 }
 .sidebar-content .group:first-child > summary,
 .sidebar-content > ul > li:first-child .large {
   padding-top: 2px;
 }
 
-/* Leaf items: tight 3px vertical, Geist 12px */
+/* Leaf items: 3px vertical padding, Geist 13px (was 12px text on a 23px row pitch: small and loosely spaced) */
 .sidebar-content a {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--sl-color-gray-2);
   padding: 3px 16px !important;
@@ -212,11 +209,9 @@ select[aria-label="Select theme"] {
 
 /* Breadcrumbs / rail labels — reusable .eyebrow utility */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--sl-color-gray-3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sl-color-gray-2);
 }
 
 /* Prose font-family + decorative em styling. Starlight's own rules drive sizes
@@ -268,10 +263,9 @@ a.action.primary {
   color: var(--accent-ink) !important;
   border: 0 !important;
   padding: 10px 16px !important;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  border-radius: var(--radius) !important;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.02em;
   white-space: nowrap;
   gap: 10px;
 }
@@ -281,9 +275,9 @@ a.action.secondary {
   color: var(--sl-color-text) !important;
   border: 1px solid var(--sl-color-hairline) !important;
   padding: 10px 16px !important;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  border-radius: var(--radius) !important;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
   gap: 10px;
 }
@@ -292,17 +286,13 @@ a.action.secondary {
 
 .right-sidebar-panel { padding: 48px 24px; }
 .right-sidebar-panel h2 {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sl-color-gray-3);
+  font-size: 12px;
+  color: var(--sl-color-text);
   margin-bottom: 12px;
-  font-weight: 400;
+  font-weight: 600;
 }
 .right-sidebar-panel a {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   padding: 4px 0;
   color: var(--sl-color-gray-2);
   border-left: 0;
@@ -330,9 +320,7 @@ a.action.secondary {
 }
 .expressive-code .frame .title {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 11px;
   color: var(--sl-color-gray-3);
 }
 .expressive-code .frame.is-terminal .header::before {
@@ -460,15 +448,20 @@ a.action.secondary {
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 20px 10px;
   border-bottom: 1px solid var(--sl-color-hairline-light);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sl-color-gray-3);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sl-color-text);
 }
 
-
-.pagination-links a .link-title {  
+/* Prev / next: Starlight ships 8px corners and stacked shadows. Flatten to a hairline box. */
+.pagination-links a {
+  border-radius: var(--radius);
+  box-shadow: none;
+  border: 1px solid var(--sl-color-hairline);
+  background: transparent;
+}
+.pagination-links a:hover { border-color: var(--sl-color-text); }
+.pagination-links a .link-title {
   font-size: var(--sl-text-xl);
 }
 
@@ -490,3 +483,17 @@ site-search button[data-open-modal] {
 site-search button[data-open-modal] > span {
   display: none !important;
 }
+
+/* Starlight's reset sets `color-scheme: dark` on :root and only flips it for
+ * data-theme="light". ui26 themes use compound names (editorial, editorial-dark),
+ * so light themes were rendering native controls (checkboxes, selects, scrollbars) dark. */
+:root[data-theme]:not([data-theme$="dark"]) { color-scheme: light; }
+:root[data-theme$="dark"] { color-scheme: dark; }
+
+/* Page rhythm: content starts one fixed step under the title rule whether or not the page
+ * opens with an H2 (previously a section's own top margin added ~32px of dead space). */
+.sl-markdown-content > :first-child { margin-top: 0; }
+
+/* Docs-shell boxes share the theme's box radius. */
+.expressive-code { border-radius: var(--radius); overflow: hidden; }
+.sidebar-content a { border-radius: var(--radius); }

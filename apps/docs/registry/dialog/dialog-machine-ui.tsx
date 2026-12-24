@@ -241,7 +241,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         data-state={closing ? "closed" : "open"}
         className={cn(
           "fixed left-[50%] top-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 sm:max-w-lg",
-          "rounded-lg border border-border bg-background p-6 shadow-lg outline-none",
+          "rounded-[var(--radius)] border border-border bg-background p-6 shadow-[var(--shadow-lg)] outline-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
           "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -252,7 +252,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         {children}
         <button
           type="button"
-          className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          className="absolute right-4 top-4 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
           aria-label="Close"
           onClick={requestClose}
         >

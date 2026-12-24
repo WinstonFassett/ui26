@@ -13,7 +13,7 @@ const sample: Sample = {
     elements: {
       row: {
         type: "Stack",
-        props: { direction: "row", className: "items-center gap-6" },
+        props: { direction: "row", className: "flex-wrap items-center gap-x-6 gap-y-3" },
         children: ["f1", "f2", "f3", "f4"],
       },
       f1: { type: "Field", props: { orientation: "horizontal" }, children: ["c1", "l1"] },

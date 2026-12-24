@@ -13,15 +13,15 @@ export function FwTabs({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-stretch border-b border-border", className)}>
+    <div className={cn("flex items-stretch overflow-x-auto border-b border-border", className)}>
       {FRAMEWORKS.map((f) => (
         <button
           key={f}
           type="button"
           onClick={() => setFw(f)}
           className={cn(
-            "px-3 py-2 font-mono text-[10px] uppercase tracking-wider",
-            "border-b-[1.5px] -mb-px transition-colors",
+            "shrink-0 whitespace-nowrap px-3 py-2 text-xs font-medium",
+            "border-b-[1.5px] transition-colors",
             fw === f
               ? "border-accent text-foreground"
               : "border-transparent text-muted-foreground hover:text-foreground"
@@ -32,7 +32,7 @@ export function FwTabs({
       ))}
       <span className="flex-1" />
       {fileLabel && (
-        <span className="self-center px-3 font-mono text-[10px] tracking-wider lowercase text-muted-foreground">
+        <span className="hidden self-center whitespace-nowrap px-3 font-mono text-[11px] lowercase text-muted-foreground sm:inline">
           {fileLabel}
         </span>
       )}

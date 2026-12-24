@@ -142,7 +142,7 @@ const priorityBars: Record<Row["priority"], string> = {
 
         <nav class="flex-1 overflow-y-auto py-2">
           <div class="px-3 mt-4 mb-1">
-            <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">Folders</span>
+            <span class="text-[11px] font-medium text-muted-foreground">Folders</span>
           </div>
           <div class="px-2">
             {folders.map((f) => (
@@ -158,7 +158,7 @@ const priorityBars: Record<Row["priority"], string> = {
             <>
               {section.title && (
                 <div class="px-3 mt-4 mb-1">
-                  <span class="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{section.title}</span>
+                  <span class="text-[11px] font-medium text-muted-foreground">{section.title}</span>
                 </div>
               )}
               <div class="px-2 mt-1">
@@ -205,11 +205,11 @@ const priorityBars: Record<Row["priority"], string> = {
             <div class="flex items-center gap-1.5">
               <Button size="sm" variant="outline" class="h-7 px-2 text-xs text-muted-foreground gap-2">
                 <span>Search</span>
-                <kbd class="font-mono text-[10px] bg-muted text-muted-foreground rounded border border-border px-1 py-px">⌘K</kbd>
+                <kbd class="font-mono text-[11px] bg-muted text-muted-foreground rounded border border-border px-1 py-px">⌘K</kbd>
               </Button>
               <Button size="sm" variant="outline" class="h-7 px-2 text-xs gap-2">
                 <span>＋ New</span>
-                <kbd class="font-mono text-[10px] bg-muted text-muted-foreground rounded border border-border px-1 py-px">C</kbd>
+                <kbd class="font-mono text-[11px] bg-muted text-muted-foreground rounded border border-border px-1 py-px">C</kbd>
               </Button>
             </div>
           </div>
@@ -217,7 +217,7 @@ const priorityBars: Record<Row["priority"], string> = {
           {/* Filter bar */}
           <div class="w-full flex justify-between items-center border-b border-border py-1.5 px-6 h-10">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-mono text-[11px] text-text-mute tracking-[0.06em] uppercase">Grouped by status</span>
+              <span class="text-xs font-medium text-text-mute">Grouped by status</span>
             </div>
             <div class="flex items-center gap-1">
               <Button size="sm" variant="secondary" class="h-7 px-2 text-xs gap-1">⇅ Display</Button>
@@ -256,14 +256,14 @@ const priorityBars: Record<Row["priority"], string> = {
                       {r.tags && r.tags.length > 0 && (
                         <div class="flex items-center ml-2 overflow-visible gap-1 shrink-0">
                           {r.tags.map((t) => (
-                            <Badge variant="outline" class="text-[10px] px-1.5 py-0 h-5 font-medium">{t}</Badge>
+                            <Badge variant="outline" class="text-[11px] px-1.5 py-0 h-5 font-medium">{t}</Badge>
                           ))}
                         </div>
                       )}
 
                       <div class="flex items-center gap-2 ml-2 shrink-0">
                         {r.type && (
-                          <span class="inline-block text-[10px] font-mono tracking-wide uppercase text-text-mute">{r.type}</span>
+                          <span class="inline-block text-[11px] font-mono text-text-mute">{r.type}</span>
                         )}
                         <span class="w-6 h-6 rounded-full border border-dashed border-muted-foreground/30 shrink-0" />
                         <span class="text-xs text-muted-foreground shrink-0 inline-block">{r.date}</span>

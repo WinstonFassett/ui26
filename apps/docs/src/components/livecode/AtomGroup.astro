@@ -14,7 +14,7 @@ if (!sample) throw new Error(`AtomGroup: unknown sample id "${id}"`);
 ---
 
 <div class="grid grid-cols-[180px_1fr] gap-x-6 gap-y-2 items-center mb-3">
-  <div class="font-mono text-[10px] uppercase tracking-[0.06em] text-text-mute">{label}</div>
+  <div class="text-xs font-medium text-text-mute">{label}</div>
   <RegionWrap id={sample.id} class="m-0!">
     <BlockPreview spec={sample.spec} client:load />
   </RegionWrap>

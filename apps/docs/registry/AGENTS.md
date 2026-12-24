@@ -17,11 +17,41 @@ This means: don't write a `*.astro` component with inline `<script>` blocks to m
 
 **Prefer OKLCH.** New palettes should use OKLCH for colors so lightness is perceptually uniform across light/dark pairs. Hex is fine for themes where exact hues matter (Editorial, Brutalist) — don't convert gratuitously.
 
-**Dark block is minimal.** Only override tokens that actually change in dark mode. Fonts, `--radius`, and shadow vocabulary typically cascade from the light block — don't duplicate. Re-declaring identical values is noise.
+**Dark block is a peer, not a child.** `[data-theme="x-dark"]` does not inherit from `[data-theme="x"]`. Anything it omits falls through to the default theme at `:root` (shad). Restate fonts, `--radius`, `--radius-pill` and the full shadow vocabulary in the dark block, even when the values match light. Duplication is safe; omission leaks another theme's shadows and radius.
 
-**Shadows must be explicitly set to `none`, not omitted.** Themes without shadows (Editorial, Brutalist) still need `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--highlight-inset` written out as `none`. Omission lets the previous theme's shadow stack leak through — subtle bug.
+**Shadows must be explicitly set, not omitted, and "no shadow" is `0 0 #0000`, never `none`.** `none` is invalid inside a comma-separated `box-shadow` list, and Tailwind composes the focus ring, the invalid ring and the shadow into one list, so `none` silently deletes every ring on inputs and buttons. Themes without shadows (Editorial, Brutalist) still need `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-lg`, `--highlight-inset` written out as `0 0 #0000` (and `inset 0 0 #0000`). Omission lets the previous theme's shadow stack leak through — subtle bug.
+
+**`--input` is the control outline, not a fill: keep it at 3:1 or more against the surface it sits on** (WCAG 1.4.11). Hairline `--border` can stay faint because it is decoration; a text field with no fill has nothing else to show where it is. Fills that used to borrow `--input` (switch track) use `--border`. `--text-mute` is still text, so keep it at 4.5:1 or more; below that it is not a tier, it is illegible.
 
 **Font stacks always end in a system fallback.** If a webfont 404s, the fallback has to carry the theme. Never stop at a single named font.
+
+## Interactive state checklist
+
+Every interactive component expresses each state that applies to it, in its `*.tv.ts`, with tint and border changes (never opacity fades). Walk this list when you add or edit a component.
+
+| State | How it reads | Rule |
+|---|---|---|
+| Rest | Normal look | Must be distinguishable as interactive without hovering (3:1 outline for fields, filled or bordered for buttons) |
+| Hover | Fill or border steps toward `--foreground`, e.g. `color-mix(in oklab, var(--x) 88%, var(--foreground))` | Not applied when disabled. Loses to invalid and focus-visible |
+| Pressed | One step darker than hover (`active:`) | Buttons also move down 1px. Native controls may skip it |
+| Focus-visible | 1.5px ring in `--ring` with a background offset | Always present, never removed. Beats hover |
+| Disabled | 50% opacity, no pointer events, `cursor-not-allowed` | Opacity is correct here, it is not a hover fade |
+| Invalid | `border-destructive` plus a 3px 20% halo | Beats hover and rest |
+| Selected / on / active | Different from hover: filled, underlined or `aria-pressed` | Selected plus hover must still read as selected |
+
+Where each applies today (update this when you change a component):
+
+| Component | Hover | Pressed | Focus | Disabled | Invalid | Selected |
+|---|---|---|---|---|---|---|
+| button | yes | yes | yes | yes | yes | n/a |
+| toggle | yes | yes | yes | yes | n/a | yes |
+| tabs | yes | yes | yes | yes | n/a | yes |
+| pagination | yes | yes | yes | yes | n/a | yes |
+| input, textarea | yes | n/a | yes | yes | yes | n/a |
+| checkbox, radio | yes | native | yes | yes | checkbox only | native |
+| switch | yes | yes | yes | yes | yes | yes |
+| slider | yes | native | yes | yes | n/a | n/a |
+| accordion, breadcrumb, dropdown item | yes | no | partial | partial | n/a | n/a |
 
 ## Token contract
 

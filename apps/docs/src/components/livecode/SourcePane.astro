@@ -25,19 +25,19 @@ const { region, hideHeader, class: cls, className } = Astro.props;
 const uid = `fwtabs-${region.id}`;
 ---
 
-<div class={cn("flex flex-col bg-card border border-border h-full ui26-source-pane", cls, className)} data-uid={uid}>
+<div class={cn("flex flex-col bg-card rounded-[var(--radius)] overflow-hidden border border-border h-full ui26-source-pane", cls, className)} data-uid={uid}>
 
   {!hideHeader && (
     <div class="flex items-center gap-2 px-3.5 py-3 border-b border-border">
       <div class="flex-1 min-w-0">
-        <div class="font-mono text-[9px] uppercase tracking-widest text-accent mb-0.5">
+        <div class="text-xs font-medium text-accent mb-0.5">
           {region.section}
         </div>
         <div class="text-[13px] font-semibold text-foreground truncate">
           {region.label}
         </div>
       </div>
-      <button type="button" class="ui26-copy inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors bg-foreground text-background border-foreground hover:bg-foreground/90" style="display:none">
+      <button type="button" class="ui26-copy inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium border transition-colors bg-foreground text-background border-foreground hover:bg-foreground/90" style="display:none">
         <svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="5.5" height="5.5" /><path d="M1 6V1h5" /></svg>
         <span class="ui26-copy-label">Copy</span>
       </button>
@@ -62,12 +62,12 @@ const uid = `fwtabs-${region.id}`;
           set:html={region.files[f]?.html ?? ""}
         />
         <div class="flex items-center justify-between px-3.5 py-2 border-t border-border bg-card shrink-0">
-          <span class="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+          <span class="text-xs font-medium text-muted-foreground">
             ui26/{f}
           </span>
           <div class="ml-auto flex items-center gap-2">
             {hideHeader && (
-              <button type="button" class="ui26-copy inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider border transition-colors bg-foreground text-background border-foreground hover:bg-foreground/90" style="display:none">
+              <button type="button" class="ui26-copy inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium border transition-colors bg-foreground text-background border-foreground hover:bg-foreground/90" style="display:none">
                 <svg width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="5.5" height="5.5" /><path d="M1 6V1h5" /></svg>
                 <span class="ui26-copy-label">Copy</span>
               </button>
@@ -80,7 +80,7 @@ const uid = `fwtabs-${region.id}`;
 
     <Fragment slot="tablist-end">
       <span class="flex-1" />
-      <span class="ui26-fw-filename self-center px-3 font-mono text-[10px] tracking-wider lowercase text-muted-foreground" />
+      <span class="ui26-fw-filename self-center px-3 font-mono text-[11px] lowercase text-muted-foreground" />
     </Fragment>
   </Tabs>
 

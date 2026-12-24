@@ -14,15 +14,15 @@ export const paginationItem = tv({
 
 export const paginationLink = tv({
   base: [
-    "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium",
+    "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] text-sm font-medium",
     "h-9 w-9 transition-colors",
-    "hover:bg-muted hover:text-foreground",
+    "hover:bg-muted hover:text-foreground active:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))]",
     "outline-none focus-visible:ring-[1.5px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-50",
   ],
   variants: {
     isActive: {
-      true: "bg-primary text-primary-foreground hover:bg-primary/90",
+      true: "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--foreground))] active:bg-[color-mix(in_oklab,var(--primary)_78%,var(--foreground))]",
     },
   },
 });

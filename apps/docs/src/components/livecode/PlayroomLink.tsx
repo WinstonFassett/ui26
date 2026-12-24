@@ -21,7 +21,7 @@ export function PlayroomLink({
       target="_blank"
       rel="noopener"
       className={cn(
-        "inline-flex items-center gap-1.5 py-1 font-mono text-[10px] uppercase tracking-wider",
+        "inline-flex items-center gap-1.5 py-1 text-xs font-medium",
         "text-muted-foreground hover:text-foreground",
         "border-b border-border/50",
         className
